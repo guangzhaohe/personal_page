@@ -21,6 +21,7 @@
    sync() jumps the story to the current scroll position without the spring. */
 (async function () {
   'use strict';
+  if (window.MAGE_NO_SCROLL) return;
   const M = window.MAGE;
   const q = new URLSearchParams(location.search);
   const html = document.documentElement;

@@ -6,10 +6,10 @@
   <title>MAGE: Metric Agentic Geometry Estimation using Accidental Rulers</title>
   <meta name="description" content="MAGE: an agent that measures accidental rulers to label metric depth, and a monocular metric depth model trained on its labels.">
   <link rel="preload" href="assets/fonts/Jost-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/style.css?v=20261211094101">
-  <link rel="stylesheet" href="css/public.css?v=20261211094101">
+  <link rel="stylesheet" href="css/style.css?v=20261211200017">
+  <link rel="stylesheet" href="css/public.css?v=20261211200017">
   <script>
-    window.MAGE_V = "20261211094101";
+    window.MAGE_V = "20261211200017";
   </script>
 </head>
 <body>
@@ -18,6 +18,7 @@
 <nav class="topnav lg" data-lg-magnify="0.03" data-lg-frost="5" aria-label="Sections">
   <a href="#top" class="brand">MAGE</a>
   <div class="navlinks">
+    <a href="#overview">Intro</a>
     <a href="#agent">Agent</a>
     <a href="#mage">MAGE</a>
     <a href="#applications">Applications</a>
@@ -37,10 +38,9 @@
     <a class="aff" href="https://www.cornell.edu/" target="_blank" rel="noopener"><sup>2</sup><img class="logo-seal" src="media/logos/cornell_seal.png" alt=""><img class="logo-cu" src="media/logos/cornell_wordmark.svg" alt="Cornell University"></a>
   </div>
   <div class="jump pub-links">
-    <a class="btn lg" href="#" data-todo>Paper</a>
-    <a class="btn lg" href="#" data-todo>arXiv</a>
+    <a class="btn lg" href="https://arxiv.org/pdf/2612.17342" target="_blank" rel="noopener">Paper</a>
+    <a class="btn lg" href="https://arxiv.org/abs/2612.17342" target="_blank" rel="noopener">arXiv</a>
     <a class="btn lg" href="#" data-todo>Code</a>
-    <a class="btn lg" href="#" data-todo>Data</a>
   </div>
 </header>
 
@@ -53,10 +53,35 @@
     </div>
   </section>
 
+  <section id="overview" class="wide">
+    <div class="story-intro">
+      <h2>Why metric depth needs world knowledge</h2>
+    </div>
+    <div class="intro-grid">
+      <div class="intro-card">
+        <span class="intro-tag c-blue">Relative depth</span>
+        <h3>Geometry recovers scene shape</h3>
+        <blockquote class="intro-quote">
+          <p>&ldquo;parallel lines and vanishing points to determine the affine structure of the scene&rdquo;</p>
+          <cite>Hartley and Zisserman, Multiple View Geometry in Computer Vision (2004)</cite>
+        </blockquote>
+        <p class="intro-p">Perspective geometry already enables strong relative 3D reconstruction up to an unknown global scale.</p>
+      </div>
+      <div class="intro-card">
+        <span class="intro-tag c-purple">Metric depth</span>
+        <h3>Absolute scale requires world knowledge</h3>
+        <div class="intro-quote is-purple">
+          <p>Uniformly scaling a scene and its camera distance produces the exact same image, leaving physical size unobservable from image geometry alone.</p>
+        </div>
+        <p class="intro-p">Recovering true metric depth therefore depends on distilled world knowledge of real physical object sizes.</p>
+      </div>
+    </div>
+    <p class="story-lead intro-bridge">We bridge this gap by pairing strong relative depth with an agent that retrieves real-world object sizes online, spotting everyday <b>accidental rulers</b> (anchor objects such as switches, cans, signs, or doors) in each frame and comparing their real sizes against their relative 3D spans to ground the scene's metric scale.</p>
+  </section>
+
   <section id="agent" class="wide">
     <div class="story-intro">
       <h2><span class="num c-blue">1</span>The agent</h2>
-      <p class="story-lead">Our agent takes in relative depth and estimates its metric scale by finding everyday <b>accidental rulers</b> in the image, measuring them in 3D, and looking up their real dimensions online.</p>
     </div>
 
     <div class="viz-head">
@@ -75,8 +100,8 @@
     <div class="res-group">
       <div class="res-block">
         <div class="res-text">
-          <h3>Calibrated confidence</h3>
-          <p>Drag the variance threshold to see tighter confidence lower agent error to ~4%, while baselines stay flat on the same scenes.</p>
+          <h3>Control accuracy with the MAP threshold</h3>
+          <p>Drag the MAP variance threshold to control agent accuracy and coverage, lowering error to ~4% while baselines stay flat on the same scenes.</p>
         </div>
         <div class="res-card" id="res-curve"><div class="placeholder"><span>Loading</span></div></div>
       </div>
@@ -84,7 +109,7 @@
       <div class="res-block">
         <div class="res-text">
           <h3>Agent vs image &amp; video models</h3>
-          <p>On accepted cases the agent cuts error by 41% over image models and 46% over video models, while remaining lowest overall with baseline fallback.</p>
+          <p>On accepted cases, the agent cuts error by 41% over image models and 46% over video models.</p>
         </div>
         <div class="res-card" id="res-agent"><div class="placeholder"><span>Loading</span></div></div>
       </div>
@@ -169,7 +194,7 @@
   author  = {He, Guangzhao and Jin, Linyi and Srinivasan, Pratul P. and Averbuch-Elor, Hadar and
              Ma, Wei-Chiu and Kopanas, George and Snavely, Noah and Ho{\l}y{\'n}ski, Aleksander and
              Barron, Jonathan T. and Henzler, Philipp and Verbin, Dor},
-  journal = {arXiv preprint},
+  journal = {arXiv preprint arXiv:2612.17342},
   year    = {2026}
 }</code></pre>
     </div>
@@ -177,7 +202,7 @@
 
   <section class="pub-text pub-ack">
     <h2>Acknowledgments</h2>
-    <p>We thank <a href="https://hadizayer.github.io/" target="_blank" rel="noopener">Hadi Alzayer</a>, <a href="https://www.kylegenova.com/" target="_blank" rel="noopener">Kyle Genova</a>, Bharath Raj Nagoor Kani, <a href="https://research.google/people/jannekontkanen/" target="_blank" rel="noopener">Janne Kontkanen</a>, <a href="https://andrewhliu.github.io/" target="_blank" rel="noopener">Andrew Liu</a>, <a href="https://liubl1217.github.io/" target="_blank" rel="noopener">Benlin Liu</a>, <a href="https://araistrick.com/" target="_blank" rel="noopener">Alexander Raistrick</a>, <a href="https://szymanowiczs.github.io/" target="_blank" rel="noopener">Stanislaw Szymanowicz</a>, <a href="https://jefftan969.github.io/" target="_blank" rel="noopener">Jeff Tan</a>, and Haochen Wang for helpful discussions and feedback.</p>
+    <p>We thank <a href="https://hadizayer.github.io/" target="_blank" rel="noopener">Hadi Alzayer</a>, <a href="https://www.kylegenova.com/" target="_blank" rel="noopener">Kyle Genova</a>, <a href="https://bharathrajn.com/" target="_blank" rel="noopener">Bharath Raj Nagoor Kani</a>, <a href="https://research.google/people/jannekontkanen/" target="_blank" rel="noopener">Janne Kontkanen</a>, <a href="https://andrewhliu.github.io/" target="_blank" rel="noopener">Andrew Liu</a>, <a href="https://liubl1217.github.io/" target="_blank" rel="noopener">Benlin Liu</a>, <a href="https://araistrick.com/" target="_blank" rel="noopener">Alexander Raistrick</a>, <a href="https://szymanowiczs.github.io/" target="_blank" rel="noopener">Stanislaw Szymanowicz</a>, <a href="https://jefftan969.github.io/" target="_blank" rel="noopener">Jeff Tan</a>, and <a href="https://whc.is/" target="_blank" rel="noopener">Haochen Wang</a> for helpful discussions and feedback.</p>
   </section>
 
 </main>
@@ -185,17 +210,17 @@
 <footer></footer>
 </div>
 
-<script src="js/vendor/three.min.js?v=20261211094101"></script>
-<script src="js/data.js?v=20261211094101"></script>
-<script src="js/public.js?v=20261211094101"></script>
-<script src="js/glass.js?v=20261211094101"></script>
-<script src="js/ui.js?v=20261211094101"></script>
-<script src="js/pc3d.js?v=20261211094101"></script>
-<script src="js/scaleplot.js?v=20261211094101"></script>
-<script src="js/library.js?v=20261211094101"></script>
-<script src="js/results.js?v=20261211094101"></script>
-<script src="js/compose.js?v=20261211094101"></script>
-<script src="js/robot.js?v=20261211094101"></script>
-<script src="js/quiz.js?v=20261211094101"></script>
+<script src="js/vendor/three.min.js?v=20261211200017"></script>
+<script src="js/data.js?v=20261211200017"></script>
+<script src="js/public.js?v=20261211200017"></script>
+<script src="js/glass.js?v=20261211200017"></script>
+<script src="js/ui.js?v=20261211200017"></script>
+<script src="js/pc3d.js?v=20261211200017"></script>
+<script src="js/scaleplot.js?v=20261211200017"></script>
+<script src="js/library.js?v=20261211200017"></script>
+<script src="js/results.js?v=20261211200017"></script>
+<script src="js/compose.js?v=20261211200017"></script>
+<script src="js/robot.js?v=20261211200017"></script>
+<script src="js/quiz.js?v=20261211200017"></script>
 </body>
 </html>

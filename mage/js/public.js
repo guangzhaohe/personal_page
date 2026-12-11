@@ -14,7 +14,8 @@
   const M = window.MAGE;
   const html = document.documentElement;
   const loader = document.getElementById('loader');
-  let ready = !loader;
+  const noFilm = !!window.MAGE_NO_SCROLL;
+  let ready = !loader || noFilm;
   const queued = [];
   const whenVisible = M.whenVisible;
   M.whenVisible = (el, fn) => { if (ready) whenVisible(el, fn); else queued.push([el, fn]); };
@@ -240,7 +241,7 @@
         }
       });
     }
-    Floor.init();
+    if (!noFilm) Floor.init();
     filmVideo();
   });
   if (ready) { jump(); return; }   // film-free page: no loader to wait for

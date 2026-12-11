@@ -452,7 +452,7 @@
         o0.t = { focus: F.t0, mask: F.t0 + (fc.maskAt ?? 0.35), tagIn: F.t0 + 0.5, tagOut: Sx.t0 + 0.3, settle: V.t1,
           rulers: o0.rulers.map((r, i) => ({ t0: F.t0 + rs + i * rg, d: rd })),
           show: V.t0 + (V.c.showAt ?? 0.1), fly: [V.t0 + (V.c.flyAt ?? 1.2), (V.c.flyDur ?? 0.9)],
-          curve: [V.t0 + (V.c.flyAt ?? 1.2) + (V.c.flyDur ?? 0.9) - 0.1, 0.9] };
+          curve: [V.t0 + (V.c.flyAt ?? 0.95) + (V.c.flyDur ?? 0.75) - 0.1, 0.7] };
       }
       // the others: geometric speed-up, overlapping
       const rest = this.objs.slice(1), n = rest.length;
@@ -477,7 +477,7 @@
         rest.forEach((ob, k) => keys.push({ t: ob.t.focus, dur: Math.min(1.0, 0.55 * ob.D + 0.2), B: this.objs.slice(0, k + 2), reg: 'left', fill: mc.fill2 ?? 0.6 }));
         keys.push({ t: Fi.t0, dur: 0.9, B: this.objs, reg: 'left', fill: Fi.c.fill ?? 0.75 });
       }
-      keys.push({ t: T.metric.t0 + (T.metric.c.viewAt ?? 0.7), dur: 1.0, B: null, reg: 'full' });
+      keys.push({ t: T.metric.t0 + (T.metric.c.viewAt ?? 0.05), dur: 0.55, B: null, reg: 'full' });
       this.viewKeys = keys;
     }
 
@@ -732,41 +732,24 @@
         const peak = ru.term.c + off;
         return { ru, yy, path, peakX: x(peak), peakM: Math.exp(peak) };
       });
-      // the depth models' own scale priors (gate_final blend), and the posterior = precision-weighted blend
-      const blend = S.scale.blend || [];
-      const priors = blend.filter((b) => b.src !== 'agent').map((b) => {
-        const yy = grid.map((g) => (pc.priorHeight ?? 0.4) * Math.exp(-0.5 * Math.pow((g - off - b.mu) / b.sigma, 2)));
-        const path = svgEl('path', { class: 'st-prior', d: pathOf(yy, 1) });
-        svg.append(path);
-        return { b, path };
-      });
-      // the combination, in two steps. (1) all the votes multiplied: the product of the drawn vote curves, exactly (its
-      // peak is the rulers' own fit, scale.fit). (2) times the depth models' priors: the final posterior, as the method
-      // computes it (gaussian at scale.final, sigma scale.sigma; its peak is the final scale). Drawn with peak height 1.
-      const sig = S.scale.sigma;
+      // combined curve of the labeled rulers (illustrative product of the shown vote curves, no secondary shift)
       const lv = grid.map((g) => terms.reduce((a, tm) => a + loglik(g - off, tm), 0)), lvMax = Math.max(...lv);
-      const comb = lv.map((v) => v - lvMax);                                           // log of the votes' product
-      const lpost = grid.map((g) => -0.5 * Math.pow((g - lf) / sig, 2));             // log of the posterior
-      const iMax = comb.indexOf(0), combX = x(grid[iMax]), combM = Math.exp(grid[iMax]);
-      const post = (m) => comb.map((v, i) => Math.exp(lerp(v, lpost[i], m)));
-      const cdot = svgEl('circle', { cx: combX, cy: y(1), r: 7, class: 'st-combdot' });
-      const clab = svgEl('text', { x: clamp(combX, 150, w - 150), y: y(1) - 20, class: 'st-comblab' }); clab.textContent = 'all votes multiplied';
+      const combY = lv.map((v) => Math.exp(v - lvMax));
+      const iMax = lv.indexOf(lvMax), combX = x(grid[iMax]);
       const fillEl = svgEl('path', { class: 'st-postfill' });
       const postEl = svgEl('path', { class: 'st-post' });
-      svg.append(fillEl, postEl, cdot, clab);
-      const fx = x(lf);
+      svg.append(fillEl, postEl);
       const mark = svgEl('g', { class: 'st-mark' });
-      mark.append(svgEl('line', { x1: fx, x2: fx, y1: y(1) - 6, y2: y(0), class: 'st-markline' }));
-      mark.append(svgEl('circle', { cx: fx, cy: y(1), r: 9, class: 'st-markdot' }));
-      const lab = svgEl('text', { x: clamp(fx, 170, w - 170), y: y(1) - 22, class: 'st-marklab' }); lab.textContent = `1 depth unit = ${fmtLen(fin)}`;
+      mark.append(svgEl('line', { x1: combX, x2: combX, y1: y(1) - 6, y2: y(0), class: 'st-markline' }));
+      mark.append(svgEl('circle', { cx: combX, cy: y(1), r: 9, class: 'st-markdot' }));
+      const lab = svgEl('text', { x: clamp(combX, 200, w - 200), y: y(1) - 24, class: 'st-marklab' }); lab.textContent = `1 depth unit = ${fmtLen(fin)}`;
       mark.append(lab);
       svg.append(mark);
-      const pl = svgEl('text', { x: w - pad.r, y: y(0) - 14, class: 'st-plegend' }); pl.textContent = '- - depth-model prior'; svg.append(pl);
       // formula for the hero vote
       const f0 = svgEl('text', { class: 'st-formula' });
       svg.append(f0);
       function pathOf(yy, k) { return yy.map((v, i) => (i ? 'L' : 'M') + x(grid[i]).toFixed(1) + ',' + y(v * k).toFixed(1)).join(''); }
-      this.plot = { el, svg, w, hh, x, y, grid, curves, priors, post, postEl, fillEl, mark, cnt, pl, f0, pathOf, fin, pad, cdot, clab, combM };
+      this.plot = { el, svg, w, hh, x, y, grid, curves, combY, postEl, fillEl, mark, cnt, f0, pathOf, fin, pad };
     }
     safeArea() { return this.safe || { x0: 0, y0: 0, x1: this.W, y1: this.H }; }
     plotRect() {
@@ -1119,7 +1102,7 @@
       const isTitle = seg.kind === 'title';
 
       // ---- photo / cloud / camera
-      let photo = 1, mix = 0, err = 0, kScale = 1 / S.rel_median, cam = { yaw: 0, pitch: 0, dist: 1, zoom: 1 };
+      let photo = 1, mix = 0, err = 0, kScale = 1 / S.rel_median, scaleMul = 1, cam = { yaw: 0, pitch: 0, dist: 1, zoom: 1 };
       let sweep = -1, lift = 1, photoClip = 0;
       if (inShot(R)) {
         const ts = t - R.t0, u = ts / R.dur, c = R.c, ph = c.phases || {};
@@ -1137,11 +1120,17 @@
       if (Me.on && t >= Me.t0) {
         const c = Me.c, ts = t - Me.t0, u = ts / Math.max(1e-6, Me.dur);
         const ph = c.phases || {};
-        const cloudIn = ph.cloud || [1.0, 1.8], back_ = ph.home || [Me.dur - 1.3, Me.dur - 0.2];
-        kScale = lerp(1 / S.rel_median, S.scale.final, ease(span(ts, cloudIn[0], 0.6)));
+        const cloudIn = ph.cloud || [0.22, 0.72], back_ = ph.home || [Me.dur - 1.0, Me.dur - 0.15];
+        const sIn = ph.scaleIn || [0.35, 1.25], sUp = ph.scaleUp || [1.70, 2.55];
+        const relS = c.relScale ?? 0.42;
+        const pDown = ease(span(ts, sIn[0], sIn[1] - sIn[0]));
+        const pUp = back(span(ts, sUp[0], sUp[1] - sUp[0]), 1.5);
+        const pUpSmooth = ease(span(ts, sUp[0], sUp[1] - sUp[0]));
+        scaleMul = t < Me.t1 ? lerp(lerp(1, relS, pDown), 1, pUp) : 1;
+        kScale = S.scale.final;
         photo = 1 - ease(span(ts, cloudIn[0], cloudIn[1] - cloudIn[0])) + ease(span(ts, back_[0], back_[1] - back_[0]));
-        mix = (c.depthMix || 0);
-        err = c.showError ? Math.min(ease(span(ts, (ph.err || [3.4, 4.6])[0], 0.4)), 1 - ease(span(ts, (ph.err || [3.4, 4.6])[1], 0.4))) * .9 : 0;
+        mix = t < Me.t1 ? lerp(c.depthMix || 0, c.relMix ?? 0.58, pDown * (1 - pUpSmooth)) : (c.depthMix || 0);
+        err = c.showError ? Math.min(ease(span(ts, (ph.err || [3.55, 4.65])[0], 0.4)), 1 - ease(span(ts, (ph.err || [3.55, 4.65])[1], 0.4))) * .9 : 0;
         if (t < Me.t1) cam = this.liveCam || this.camAt(c.camera, u);
       }
       if (G.on && t >= G.t0) {
@@ -1172,10 +1161,12 @@
       this.photo.style.clipPath = photoClip > 0 ? `inset(0 0 0 ${photoClip * 100}%)` : 'none';
       this.bar.style.opacity = sweep >= 0 ? 1 : 0;
       this.bar.style.left = Math.max(0, sweep) * 100 + '%';
+      const camScale = kScale, cloudScale = kScale * scaleMul, cloudOffZ = S.rel_median * camScale * (1 - scaleMul);
       const U = S.cloud.material.uniforms;
-      U.uMix.value = mix; U.uErr.value = err; U.uLift.value = lift; U.uSweep.value = sweep; U.boost.value = style.pointBoost; U.uK.value = kScale; U.uAlpha.value = isTitle || (photo >= 0.999 && homeCam && photoClip === 0 && ua === 0) ? 0 : 1;
-      S.cloud.scale.setScalar(kScale);
-      this.setCamera(cam, kScale, View);
+      U.uMix.value = mix; U.uErr.value = err; U.uLift.value = lift; U.uSweep.value = sweep; U.boost.value = style.pointBoost; U.uK.value = cloudScale; U.uAlpha.value = isTitle || (photo >= 0.999 && homeCam && photoClip === 0 && ua === 0 && Math.abs(scaleMul - 1) < 1e-3) ? 0 : 1;
+      S.cloud.scale.setScalar(cloudScale);
+      S.cloud.position.set(0, 0, cloudOffZ);
+      this.setCamera(cam, camScale, View);
       this.renderer.render(this.scene3, this.cam);
       // search veil
       const veil = Sx.on ? Math.min(ease(span(t, Sx.t0 + 0.1, 0.4)), 1 - ease(span(t, Sx.t1 - 0.7, 0.6))) : 0;
@@ -1233,7 +1224,8 @@
           bA = back(clamp(q / 0.22), 2.2); bB = back(clamp((q - 0.2) / 0.22), 2.2);
           prog = easeOut(clamp((q - 0.25) / 0.45)); lab = back(clamp((q - 0.72) / 0.25), 1.6);
         }
-        const Pa = x.r.A.map((v) => v * kScale), Pb = x.r.B.map((v) => v * kScale);
+        const Pa = [x.r.A[0] * cloudScale, x.r.A[1] * cloudScale, x.r.A[2] * cloudScale + cloudOffZ];
+        const Pb = [x.r.B[0] * cloudScale, x.r.B[1] * cloudScale, x.r.B[2] * cloudScale + cloudOffZ];
         const a = this.project(Pa), b = this.project(Pb);
         const vis = a.vis && b.vis && bA > 0;
         const e = [lerp(a.p[0], b.p[0], prog), lerp(a.p[1], b.p[1], prog)];
@@ -1295,11 +1287,12 @@
       items.forEach((it) => {
         const s = it.kind === 'ruler' ? it.x._lab : it.ob._tagA;
         let px = it.place.x, py = it.place.y;
-        if (it.kind === 'ruler') { px += it.x._mid[0] - it.anchor[0]; py += it.x._mid[1] - it.anchor[1]; }
+        if (it.kind === 'ruler') { const rk = lerp(0.62, 1, clamp((scaleMul - 0.35) / 0.65)); px = it.x._mid[0] + (it.place.x - it.anchor[0]) * rk; py = it.x._mid[1] + (it.place.y - it.anchor[1]) * rk; }
         it.el.style.left = px + 'px'; it.el.style.top = py + 'px';
         if (it.kind === 'ruler') it.x._lr = { x: px, y: py, w: it.size.w, h: it.size.h };
         it.el.style.opacity = clamp(s);
-        it.el.style.transform = `translate(-50%, -50%) scale(${Math.max(0, s)})` + (it.kind === 'ruler' ? ` scaleY(${it.x._flip})` : '');
+        const ls = it.kind === 'ruler' ? lerp(0.74, 1, clamp((scaleMul - 0.35) / 0.65)) : 1;
+        it.el.style.transform = `translate(-50%, -50%) scale(${Math.max(0, s * ls)})` + (it.kind === 'ruler' ? ` scaleY(${it.x._flip})` : '');
         if (it.kind === 'ruler') {
           const L = it.x.lead;
           if (it.place.far) { L.setAttribute('x1', it.x._mid[0]); L.setAttribute('y1', it.x._mid[1]); L.setAttribute('x2', px); L.setAttribute('y2', py); L.style.opacity = clamp(s) * 0.7; }
@@ -1329,23 +1322,28 @@
 
       // ---- badge
       const bc = Me.c || {};
-      this.badge.style.opacity = Me.on ? Math.min(ease(span(t, Me.t0 + ((bc.phases || {}).badge ?? 2.2), 0.4)), 1 - ease(span(t, Me.t1 - 0.6, 0.5))) : 0;
+      this.badge.style.opacity = Me.on ? Math.min(ease(span(t, Me.t0 + ((bc.phases || {}).badge ?? 1.65), 0.35)), 1 - ease(span(t, Me.t1 - 0.5, 0.4))) : 0;
 
       // ---- captions / titles
       const sc = seg.kind === 'shot' ? seg.cfg : {};
       const ts = t - seg.t0, tr = style.transition;
       let capA = Math.min(clamp(ts / tr), clamp((seg.dur - ts) / tr));
       let cap = sc.caption || '', sub = sc.sub || '';
+      if (sc.caption2 && sc.caption2At != null) {
+        const at = sc.caption2At, half = Math.max(0.18, tr * 0.65);
+        if (ts >= at) cap = sc.caption2;
+        capA = Math.min(capA, clamp(Math.abs(ts - at) / half));
+      }
       if (seg.id === 'grid') { capA = Math.min(capA, 1 - ease(span(t, G.t1 - (G.c.hold ?? 2.5), 0.5))); }
       if (this.cap.children[0].textContent !== cap) this.cap.children[0].textContent = cap;
       if (this.cap.children[1].textContent !== sub) this.cap.children[1].textContent = sub;
       const sfa = this.safeArea(), cx = (sc.captionX ?? style.captionX) * this.W, cy = sfa.y0 + (sc.captionY ?? style.captionY) * (sfa.y1 - sfa.y0);   // in the visible part
-      if (this.safe) { this.badge.style.left = (this.safe.x0 + 60) + 'px'; this.badge.style.bottom = (this.H - this.safe.y1 + 60) + 'px'; }
+      if (this.safe) { this.badge.style.left = (this.safe.x0 + 44) + 'px'; this.badge.style.bottom = (this.H - this.safe.y1 + 48) + 'px'; }
       this.cap.style.opacity = cap ? capA : 0;
       this.cap.style.left = cx + 'px'; this.cap.style.top = cy + 'px';
       // one line, shrunk (never wrapped) when the visible part of the stage is narrower than the caption
       const sfc = this.safeArea(), cw = cap ? this.capSize().w : 0;
-      this.capK = cw ? Math.min(1, (sfc.x1 - sfc.x0 - 64) / cw) : 1;
+      this.capK = cw ? Math.min(1, (sfc.x1 - sfc.x0 - 80) / cw) : 1;
       this.cap.style.transform = `translate(-50%, calc(-50% + ${(1 - capA) * -16}px)) scale(${this.capK.toFixed(4)})`;
       let tA = 0, tMain = '', tSub = '';
       if (isTitle) { const tc = cfg[seg.which]; tA = capA; tMain = tc.title; tSub = tc.subtitle || ''; }
@@ -1397,6 +1395,7 @@
           { x: bb.x - gap - w, y: bb.y + bb.h / 2 - hh / 2 },
           { x: bb.x + bb.w + gap, y: bb.y + bb.h / 2 - hh / 2 },
           { x: bb.x + bb.w / 2 - w / 2, y: bb.y - gapClear - hh },
+          { x: bb.x + bb.w - w + 48, y: bb.y - gapClear - hh },
           { x: bb.x - gap - w, y: bb.y + bb.h - hh },
           { x: bb.x + bb.w + gap, y: bb.y + bb.h + 24 },
           { x: bb.x - gap - w, y: bb.y + bb.h + 24 },
@@ -1408,7 +1407,7 @@
           const shift = Math.hypot(cx - c.x, cy - c.y);
           let cost = i * 40 + shift * 2 + 25 * overlap(r, bb);
           rects.forEach((q) => { cost += 30 * overlap(r, q); });
-          avoid.forEach((q) => { if (q) cost += 40 * overlap(r, { x: q.x - 10, y: q.y - 8, w: q.w + 20, h: q.h + 16 }); });
+          avoid.forEach((q) => { if (q) cost += 60 * overlap(r, { x: q.x - 20, y: q.y - 12, w: q.w + 40, h: q.h + 24 }); });
           this.objs.forEach((o2) => { if (o2 !== ob && o2.t && t >= o2.t.mask) cost += 20 * overlap(r, this.bboxScreen(o2, View)); });
           if (pA > 0.05) cost += 40 * overlap(r, pr);
           if (capR) cost += 40 * overlap(r, capR);
@@ -1431,7 +1430,7 @@
       const r = this.plotRect();
       Object.assign(P.el.style, { left: r.x + 'px', top: r.y + 'px', width: r.w + 'px', height: r.h + 'px', opacity: clamp(pA * 1.4), transform: `translateX(${(1 - easeOut(pA)) * ((this.cfg.plot || {}).x < 0.5 ? -120 : 120)}px)`, visibility: pA > 0.001 ? 'visible' : 'hidden' });
       if (pA <= 0.001) return;
-      const dimAll = Fi.on ? ease(span(t, Fi.t0 + 0.2, 0.5)) : 0;
+      const dimAll = Fi.on ? ease(span(t, Fi.t0 + 0.1, 0.4)) : 0;
       let nv = 0;
       P.curves.forEach((c) => {
         const ob = c.ru.ob;
@@ -1447,24 +1446,19 @@
       // the hero formula: real size / measured size = scale
       const c0 = P.curves.find((c) => c.ru.ob.k === 0);
       if (c0) {
-        const a = Math.min(ease(span(t, c0.ru.ob.t.curve[0] + 0.3, 0.4)), 1 - ease(span(t, this.T.more.t0 + 0.8, 0.4)));
+        const a = Math.min(ease(span(t, c0.ru.ob.t.curve[0] + 0.15, 0.35)), 1 - ease(span(t, this.T.more.t0 + 0.5, 0.35)));
         const r0 = c0.ru.r;
         P.f0.textContent = `real ${fmtCm(r0.searched_m)} ÷ relative ${sig3(r0.rel_m / this.S.rel_median)} u = ${fmtLen(c0.peakM)} per u`;
-        P.f0.setAttribute('x', clamp(c0.peakX, 200, P.w - 200)); P.f0.setAttribute('y', P.y(Math.max(...c0.yy)) - 22);
+        P.f0.setAttribute('x', P.w / 2); P.f0.setAttribute('y', P.y(Math.max(...c0.yy)) - 24);
         P.f0.style.opacity = a;
       }
-      // the votes multiplied rise as one curve; then the priors come in and multiply in too: the curve moves to the
-      // posterior, whose peak (the marker) is the final scale
+      // combined curve of the labeled rulers rises once in place, then the peak marker lands on it
       const ft = (a, d) => (Fi.on ? span(t, Fi.t0 + a, d) : 0);
-      const pk = back(ft(0.3, 0.8), 1.2), mph = ease(ft(2.0, 1.0)), pr = ease(ft(1.5, 0.5));
-      P.priors.forEach((p) => { p.path.style.opacity = pr * 0.9; });
-      P.pl.style.opacity = pr;
-      const yy = pk > 0 ? P.post(mph) : null;
+      const pk = back(ft(0.15, 0.7), 1.2);
+      const yy = pk > 0 ? P.combY : null;
       P.postEl.setAttribute('d', yy ? P.pathOf(yy, pk) : '');
       P.fillEl.setAttribute('d', yy ? P.pathOf(yy, pk) + `L${P.x(P.grid[P.grid.length - 1])},${P.y(0)}L${P.x(P.grid[0])},${P.y(0)}Z` : '');
-      const ca = Math.min(ease(ft(0.8, 0.35)), 1 - ease(ft(1.7, 0.35)));
-      P.cdot.style.opacity = ca; P.clab.style.opacity = ca;
-      const mk = Fi.on ? back(ft(3.1, 0.5), 1.8) : 0;
+      const mk = Fi.on ? back(ft(0.85, 0.45), 1.8) : 0;
       P.mark.style.opacity = clamp(mk);
       P.mark.style.transform = `translateY(${(1 - clamp(mk)) * -30}px)`;
     }

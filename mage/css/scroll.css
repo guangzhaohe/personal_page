@@ -24,7 +24,7 @@ body { overscroll-behavior-y: none; }
 
 /* first screen: the title over the photo, gone after the first scroll */
 .sc-intro { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; pointer-events: none;
-  background: radial-gradient(ellipse at center, rgba(246, 247, 249, .9) 0%, rgba(246, 247, 249, .72) 55%, rgba(246, 247, 249, .4) 100%);
+  background: #f6f7f9;
   font-family: 'Jost', system-ui, sans-serif; color: #2b3440; text-align: center; will-change: opacity, transform; }
 .sc-intro h1 { font-size: clamp(56px, 9vw, 140px); margin: 0; line-height: 1; letter-spacing: .01em; }
 .sc-intro p { font-size: clamp(20px, 2.4vw, 38px); margin: 14px 0 0; color: #353e4b; font-weight: 600; }

@@ -42,8 +42,8 @@
 .st-ui { position: absolute; inset: 0; pointer-events: none; }
 .st-ui > * { position: absolute; }
 
-.st-caption { text-align: center; padding: 18px 42px 20px; border-radius: 28px; white-space: nowrap; --tint: rgba(255, 255, 255, .88); transform-origin: 50% 50%; }
-.st-cap-main { font-size: var(--st-cap); font-weight: 600; line-height: 1.1; letter-spacing: 0; }
+.st-caption { text-align: center; padding: 20px 46px 22px; border-radius: 34px; width: max-content; max-width: 1700px; white-space: normal; text-wrap: balance; --tint: rgba(255, 255, 255, .92); transform-origin: 50% 50%; }
+.st-cap-main { font-size: var(--st-cap); font-weight: 700; line-height: 1.15; letter-spacing: 0; }
 .st-cap-sub { font-size: var(--st-sub); color: var(--muted); font-weight: 600; margin-top: 6px; }
 .st-cap-sub:empty { display: none; }
 
@@ -89,7 +89,7 @@
 .br-btns span { font-size: 21px; color: #3c4350; background: #f3f4f6; border-radius: 8px; padding: 12px 20px; }
 /* "Real-world size" tag over the circled value */
 .br-tag { position: absolute; left: 0; top: 0; z-index: 2; opacity: 0; transform-origin: 50% 100%; white-space: nowrap; pointer-events: none;
-  font: 700 26px/1 var(--st-font); color: #fff; background: var(--c, #ec4899); padding: 11px 18px 12px; border-radius: 14px;
+  font: 700 30px/1 var(--st-font); color: #fff; background: var(--c, #ec4899); padding: 12px 20px 13px; border-radius: 14px;
   box-shadow: 0 6px 18px rgba(15, 23, 42, .25); }
 .br-tag::after { content: ''; position: absolute; left: 50%; bottom: -9px; margin-left: -10px; border: 10px solid transparent; border-top-color: var(--c, #ec4899); border-bottom: 0; }
 .br-img, .mc-img { display: block; max-width: none; }
@@ -98,28 +98,28 @@
 .br-ring rect { fill: none; stroke-width: 3; stroke-dasharray: 100; stroke-linecap: round; }
 
 /* mini source cards */
-.mc { width: 340px; border-radius: 20px; padding: 12px 14px 14px; --tint: rgba(255, 255, 255, .93); transform-origin: 50% 50%; opacity: 0; }
-.mc-head { display: flex; align-items: center; gap: 8px; font: 600 17px/1.2 'Jost', system-ui, sans-serif; color: #2b3440; margin-bottom: 8px; }
+.mc { width: 340px; border-radius: 20px; padding: 13px 15px 15px; --tint: rgba(255, 255, 255, .93); transform-origin: 50% 50%; opacity: 0; }
+.mc-head { display: flex; align-items: center; gap: 8px; font: 600 19px/1.2 'Jost', system-ui, sans-serif; color: #2b3440; margin-bottom: 8px; }
 .mc-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--st-accent); }
 .mc-view { position: relative; width: 300px; height: 130px; overflow: hidden; border-radius: 10px; background: #fff; box-shadow: inset 0 0 0 1px rgba(43,52,64,.1); margin: 0 auto; }
 .mc-page { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
 
 .mc-crop { display: block; width: 300px; height: 130px; object-fit: cover; border-radius: 10px; margin: 0 auto; background: #fff; }
-.mc-model { font-size: 19px; line-height: 1.2; color: var(--muted); margin: 8px 2px 8px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.mc-model { font-size: 21px; line-height: 1.2; color: var(--muted); margin: 8px 2px 8px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .mc-vals { display: flex; flex-wrap: wrap; gap: 6px; }
-.st-cardval { font-size: 21px; font-weight: 800; color: var(--c); }
-.st-fly { font-size: 36px; padding: 0 4px; opacity: 0; left: 0; top: 0; }
+.st-cardval { font-size: 24px; font-weight: 800; color: var(--c); }
+.st-fly { font-size: 40px; padding: 0 4px; opacity: 0; left: 0; top: 0; }
 
 /* plot */
 .st-plot { border-radius: 26px; --tint: rgba(255, 255, 255, .9); }
 .st-plot-svg { width: 100%; height: 100%; overflow: visible; }
 .st-axis { stroke: var(--st-ink); stroke-width: 2; }
-.st-tick { font-size: 22px; text-anchor: middle; fill: var(--muted); }
-.st-xlabel { font-size: 22px; text-anchor: middle; fill: var(--faint); }
-.st-ptitle { font-size: 30px; font-weight: 700; fill: var(--st-ink); }
-.st-pcount { font-size: 26px; font-weight: 700; fill: var(--muted); text-anchor: end; }
+.st-tick { font-size: 24px; text-anchor: middle; fill: var(--muted); }
+.st-xlabel { font-size: 24px; text-anchor: middle; fill: var(--faint); }
+.st-ptitle { font-size: 34px; font-weight: 700; fill: var(--st-ink); }
+.st-pcount { font-size: 28px; font-weight: 700; fill: var(--muted); text-anchor: end; }
 .st-plegend { font-size: 19px; fill: var(--faint); text-anchor: end; opacity: 0; }
-.st-formula { font-size: 25px; font-weight: 700; fill: var(--st-ink); text-anchor: middle; opacity: 0; }
+.st-formula { font-size: 24px; font-weight: 700; fill: var(--st-ink); text-anchor: middle; opacity: 0; }
 .st-curve { fill: none; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
 .st-curve.out { stroke-dasharray: 6 8; opacity: .35; }
 .st-prior { fill: none; stroke: #7b8494; stroke-width: 2.5; stroke-dasharray: 7 7; opacity: 0; }
@@ -129,11 +129,11 @@
 .st-markdot { fill: #fff; stroke: var(--st-ink); stroke-width: 4; }
 .st-combdot { fill: #fff; stroke: var(--st-ink); stroke-width: 3.5; opacity: 0; }
 .st-comblab { font-size: 26px; font-weight: 600; text-anchor: middle; fill: var(--st-ink); opacity: 0; }
-.st-marklab { font-size: 30px; font-weight: 700; text-anchor: middle; fill: var(--st-ink); }
+.st-marklab { font-size: 34px; font-weight: 700; text-anchor: middle; fill: var(--st-ink); }
 
-.st-badge { left: 60px; bottom: 60px; border-radius: 24px; padding: 18px 26px; --tint: rgba(255, 255, 255, .92); min-width: 460px; opacity: 0; }
-.st-badge-row { display: flex; justify-content: space-between; align-items: baseline; gap: 30px; font-size: 28px; line-height: 1.5; }
-.st-badge-v { font-weight: 700; font-size: 36px; }
+.st-badge { left: 44px; bottom: 48px; border-radius: 24px; padding: 20px 28px; --tint: rgba(255, 255, 255, .92); min-width: 490px; opacity: 0; }
+.st-badge-row { display: flex; justify-content: space-between; align-items: baseline; gap: 28px; font-size: 30px; line-height: 1.5; }
+.st-badge-v { font-weight: 700; font-size: 38px; }
 .st-badge-v small { font-size: 22px; font-weight: 600; color: var(--muted); margin-right: 6px; letter-spacing: .02em; }
 .st-badge-v.bad { color: var(--red); }
 .st-badge-v.good { color: var(--green); }

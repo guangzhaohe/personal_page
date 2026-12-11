@@ -179,7 +179,7 @@
     head.append(
       seg([['absrel', 'AbsRel'], ['delta1', 'δ₁']], st.metric, (k) => { st.metric = k; draw(); }),
       seg(R.datasets.map((d) => [d, d]), st.ds, (k) => { st.ds = k; draw(); }, 'res-ds'));
-    foot.append(h('span', { class: 'res-note' }, 'Single image in with no camera intrinsics; average is the unweighted mean across all seven datasets.'), tbtn);
+    foot.append(tbtn);
     const B = new Bars(bars);
 
     function draw() {
@@ -201,7 +201,7 @@
       } else {
         tile.append(h('div', { class: 'res-big' }, `#${rank}`), h('div', { class: 'res-cap' }, `of 9 on ${st.ds} ${m.name}; best is ${best} at ${m.fmt(v(best))}`));
       }
-      tile.append(h('div', { class: 'res-sub' }, `${m.name}, ${m.dir}`));
+
     }
     // full table, best per column in bold
     const cols = R.datasets;
@@ -299,7 +299,7 @@
           { name: 'UniK3D', label: false, color: COL.baseHi, dash: true, get: (p) => p.p.base.UniK3D[k] },
           { name: 'Agent', hl: true, color: COL.agent, get: (p) => p.p.agent[k] },
         ],
-        sel: st.i, mark: op, markLabel: 'paper setting', markBelow: k === 'absrel',
+        sel: st.i,
         tip: (p) => `<b>${p.p.cov.toFixed(1)}% accepted</b> (${p.p.n.toLocaleString()} images)<br>Agent ${m.fmt(p.p.agent[k])}<br>MoGe-2 ${m.fmt(p.p.base['MoGe-2'][k])}<br>UniK3D ${m.fmt(p.p.base.UniK3D[k])}`,
       });
       const p = C[st.i];
@@ -307,33 +307,29 @@
       read.append(...[
         h('span', { class: 'gpill c-slate' }, `threshold σ ≤ ${p.t.toFixed(3)}`),
         h('span', { class: 'res-rd' }, h('b', null, `${p.n.toLocaleString()} of ${R.n_mono.toLocaleString()}`), ` images accepted (${p.cov.toFixed(1)}%)`),
-        h('span', { class: 'res-rd' }, 'Agent ', h('b', null, METRIC.absrel.fmt(p.agent.absrel)), ' AbsRel, ', h('b', null, METRIC.delta1.fmt(p.agent.delta1)), ' δ₁'),
-        p.nds < 7 ? h('span', { class: 'res-rd muted' }, `${p.nds}/7 datasets covered`) : null,
-        st.i === op ? h('span', { class: 'gpill c-blue' }, 'paper setting') : null].filter(Boolean));
+        h('span', { class: 'res-rd' }, 'Agent ', h('b', null, METRIC.absrel.fmt(p.agent.absrel)), ' AbsRel, ', h('b', null, METRIC.delta1.fmt(p.agent.delta1)), ' δ₁')]);
     }
     draw();
   }
 
   /* --------------------------------------------------------------------------- 4. the agent vs baselines */
   function agent(root, R) {
-    const st = { kind: 'images', set: 'accepted', metric: 'absrel' };
+    const st = { kind: 'images', metric: 'absrel' };
     const head = h('div', { class: 'res-ctl' });
     const bars = h('div', { class: 'res-bars' });
     const tile = h('div', { class: 'res-tile' });
-    const note = h('div', { class: 'res-foot' });
-    root.append(head, h('div', { class: 'res-body' }, bars, tile), note);
+    root.append(head, h('div', { class: 'res-body' }, bars, tile));
     head.append(
       seg([['images', 'Single images'], ['videos', 'Videos']], st.kind, (k) => { st.kind = k; draw(); }),
-      seg([['accepted', 'Accepted cases'], ['all', 'All cases']], st.set, (k) => { st.set = k; draw(); }),
       seg([['absrel', 'AbsRel'], ['delta1', 'δ₁']], st.metric, (k) => { st.metric = k; draw(); }));
     const B = new Bars(bars);
     function draw() {
       const A = R.agent[st.kind], m = METRIC[st.metric];
       const names = Object.keys(A.methods);
-      const v = (n) => A.methods[n][st.set][st.metric];
+      const v = (n) => A.methods[n].accepted[st.metric];
       B.set(names.map((n) => ({
         name: n === 'Ours' ? 'The agent (ours)' : n, value: v(n), hl: n === 'Ours', color: COL.agent,
-        tip: `<b>${n === 'Ours' ? 'The agent (ours)' : n}</b><br>AbsRel ${A.methods[n][st.set].absrel.toFixed(2)}%, δ₁ ${A.methods[n][st.set].delta1.toFixed(2)}%`,
+        tip: `<b>${n === 'Ours' ? 'The agent (ours)' : n}</b><br>AbsRel ${A.methods[n].accepted.absrel.toFixed(2)}%, δ₁ ${A.methods[n].accepted.delta1.toFixed(2)}%`,
       })), m.lower, m.fmt);
       const others = names.filter((n) => n !== 'Ours');
       const best = others.reduce((a, b) => (m.lower ? v(b) < v(a) : v(b) > v(a)) ? b : a);
@@ -341,12 +337,7 @@
       tile.innerHTML = '';
       const gain = m.lower ? (1 - ours / v(best)) * 100 : ours - v(best);
       tile.append(h('div', { class: 'res-big' }, m.lower ? `${gain.toFixed(0)}%` : `+${gain.toFixed(1)}`),
-        h('div', { class: 'res-cap' }, m.lower ? `lower AbsRel vs. ${best} (${m.fmt(v(best))})` : `δ₁ pts over ${best} (${m.fmt(v(best))})`),
-        h('div', { class: 'res-sub' }, `${m.name}, ${m.dir}`));
-      note.innerHTML = '';
-      note.append(h('span', { class: 'res-note' }, st.set === 'accepted'
-        ? `Evaluated on the ${A.accepted_label} accepted by the agent.`
-        : `All ${A.all_label}, falling back to ${st.kind === 'images' ? 'MoGe-2' : 'DA3'} when declined${st.kind === 'videos' ? ' (10 frames, 1 scale per clip)' : ''}.`));
+        h('div', { class: 'res-cap' }, m.lower ? `lower AbsRel vs. ${best} (${m.fmt(v(best))})` : `δ₁ pts over ${best} (${m.fmt(v(best))})`));
     }
     draw();
   }
