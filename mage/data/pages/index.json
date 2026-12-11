@@ -1,0 +1,251 @@
+[
+ {
+  "key": "DIODE_02355__track_000",
+  "scene": "DIODE_02355",
+  "track": "track_000",
+  "url": "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Illinois",
+  "domain": "en.wikipedia.org",
+  "title": "Vehicle registration plates of Illinois - Wikipedia",
+  "img": "data/pages/DIODE_02355__track_000.jpg",
+  "W": 1280,
+  "H": 2668,
+  "dsf": 2.0,
+  "target": 3,
+  "hits": [
+   {
+    "dim": "length",
+    "text": "30.48 cm",
+    "box": [
+     834.90625,
+     450.640625,
+     66.234375,
+     16
+    ],
+    "block": [
+     833.90625,
+     447.640625,
+     175.28125,
+     23.125
+    ],
+    "ctx": "30.48 cm \u00d7\u00a015.24 cm"
+   },
+   {
+    "dim": "height",
+    "text": "15.24 cm",
+    "box": [
+     921.890625,
+     450.640625,
+     66.234375,
+     16
+    ],
+    "block": [
+     833.90625,
+     447.640625,
+     175.28125,
+     23.125
+    ],
+    "ctx": "30.48 cm \u00d7\u00a015.24 cm"
+   },
+   {
+    "dim": "height",
+    "text": "15.24 cm",
+    "box": [
+     470.421875,
+     1768.546875,
+     75.28125,
+     19
+    ],
+    "block": [
+     264,
+     1687.546875,
+     752,
+     182
+    ],
+    "ctx": "In 1956, the United States, Canada, and Mexico came to an agreement with the American Association of Motor Vehicle Administrators, the Automobile Manufacturers Association and the National Safety Coun"
+   },
+   {
+    "dim": "length",
+    "text": "30.48 cm",
+    "box": [
+     651.265625,
+     1768.546875,
+     75.28125,
+     19
+    ],
+    "block": [
+     264,
+     1687.546875,
+     752,
+     182
+    ],
+    "ctx": "In 1956, the United States, Canada, and Mexico came to an agreement with the American Association of Motor Vehicle Administrators, the Automobile Manufacturers Association and the National Safety Coun"
+   },
+   {
+    "dim": "height",
+    "text": "15.24 cm",
+    "box": [
+     789.90625,
+     1820.546875,
+     75.28125,
+     19
+    ],
+    "block": [
+     264,
+     1687.546875,
+     752,
+     182
+    ],
+    "ctx": "In 1956, the United States, Canada, and Mexico came to an agreement with the American Association of Motor Vehicle Administrators, the Automobile Manufacturers Association and the National Safety Coun"
+   },
+   {
+    "dim": "length",
+    "text": "30.48 cm",
+    "box": [
+     264,
+     1846.546875,
+     75.28125,
+     19
+    ],
+    "block": [
+     264,
+     1687.546875,
+     752,
+     182
+    ],
+    "ctx": "In 1956, the United States, Canada, and Mexico came to an agreement with the American Association of Motor Vehicle Administrators, the Automobile Manufacturers Association and the National Safety Coun"
+   }
+  ],
+  "values": [
+   {
+    "dim": "height",
+    "num": 6,
+    "unit": "in",
+    "metric": "15.24 cm",
+    "value_m": 0.1524
+   },
+   {
+    "dim": "length",
+    "num": 12,
+    "unit": "in",
+    "metric": "30.48 cm",
+    "value_m": 0.3048
+   }
+  ],
+  "query": null
+ },
+ {
+  "key": "DIODE_02355__track_001",
+  "scene": "DIODE_02355",
+  "track": "track_001",
+  "url": "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Illinois",
+  "domain": "en.wikipedia.org",
+  "title": "Vehicle registration plates of Illinois - Wikipedia",
+  "img": "data/pages/DIODE_02355__track_001.jpg",
+  "W": 1280,
+  "H": 1350,
+  "dsf": 2.0,
+  "target": 0,
+  "hits": [
+   {
+    "dim": "length",
+    "text": "30.48 cm",
+    "box": [
+     834.90625,
+     450.640625,
+     66.234375,
+     16
+    ],
+    "block": [
+     833.90625,
+     447.640625,
+     175.28125,
+     23.125
+    ],
+    "ctx": "30.48 cm \u00d7\u00a015.24 cm"
+   },
+   {
+    "dim": "height",
+    "text": "15.24 cm",
+    "box": [
+     921.890625,
+     450.640625,
+     66.234375,
+     16
+    ],
+    "block": [
+     833.90625,
+     447.640625,
+     175.28125,
+     23.125
+    ],
+    "ctx": "30.48 cm \u00d7\u00a015.24 cm"
+   }
+  ],
+  "values": [
+   {
+    "dim": "height",
+    "num": 6,
+    "unit": "in",
+    "metric": "15.24 cm",
+    "value_m": 0.1524
+   },
+   {
+    "dim": "length",
+    "num": 12,
+    "unit": "in",
+    "metric": "30.48 cm",
+    "value_m": 0.3048
+   }
+  ],
+  "query": null
+ },
+ {
+  "key": "HAMMER_02639__track_001",
+  "scene": "HAMMER_02639",
+  "track": "track_001",
+  "url": "https://www.heimwerkerhit.de/JUNG-AS591WW.html",
+  "domain": "www.heimwerkerhit.de",
+  "title": "heimwerkerhit - JUNG AS 500 - Wippe f\u00fcr Schalter/Taster, Alpinwei\u00df (AS591WW)",
+  "img": "data/pages/HAMMER_02639__track_001.jpg",
+  "W": 1280,
+  "H": 2171,
+  "dsf": 2.0,
+  "target": 0,
+  "hits": [
+   {
+    "dim": "height",
+    "text": "55 mm",
+    "box": [
+     234,
+     1271.875,
+     43,
+     16
+    ],
+    "block": [
+     110,
+     1269.875,
+     710,
+     20
+    ],
+    "ctx": "Abmessungen: 55 x 55 mm"
+   }
+  ],
+  "values": [
+   {
+    "dim": "height",
+    "num": 55,
+    "unit": "mm",
+    "metric": "55 mm",
+    "value_m": 0.055
+   },
+   {
+    "dim": "length",
+    "num": 55,
+    "unit": "mm",
+    "metric": "55 mm",
+    "value_m": 0.055
+   }
+  ],
+  "query": null
+ }
+]

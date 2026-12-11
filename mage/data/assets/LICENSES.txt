@@ -1,0 +1,18 @@
+Third-party assets used on this page
+
+Poly Haven 3D models: CC0 1.0 (public domain), https://polyhaven.com/license
+
+"SHC MC Free Promotion Car" by denniswoo1993, CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+  Source: https://sketchfab.com/3d-models/shc-mc-free-promotion-car-cfaabdec76a74b68a48ba5657b6d9aee
+  Modified: recoloured, width scaled to 0.9, compressed.
+
+"Robot vacuum cleaner" by DimaSP, CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+  Source: https://sketchfab.com/3d-models/robot-vacuum-cleaner-86e2e4c942024a1f9eabeed48d8d3f63
+  Modified: height scaled to 1.6, part removed, recoloured, compressed.
+
+Franka Emika Panda meshes, MuJoCo Menagerie (franka_emika_panda), Apache License 2.0,
+  https://github.com/google-deepmind/mujoco_menagerie, https://www.apache.org/licenses/LICENSE-2.0
+  Converted to glTF and compressed.
+
+three.js r170, MIT License, https://github.com/mrdoob/three.js (see js/vendor/THREE_LICENSE.txt)
+Linux Biolinum font, OFL / GPL with font exception (see assets/fonts/LICENCE.txt)

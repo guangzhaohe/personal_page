@@ -1,0 +1,76 @@
+/* Scroll page (scroll.html): the story's hero part is driven by scrolling, live (drag to orbit the 3D); the closing
+   wall of scenes is a pre-rendered video scrubbed by the same scroll. */
+html, body { margin: 0; background: #f6f7f9; }
+html.loading, html.loading body { overflow: hidden; height: 100%; }
+body { overscroll-behavior-y: none; }
+
+/* loader: nothing scrolls until every asset is decoded and every frame of the hero has been drawn once */
+#loader { position: fixed; inset: 0; z-index: 50; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px;
+  background: #f6f7f9; transition: opacity .6s ease, visibility .6s; font-family: 'Jost', system-ui, sans-serif; color: #2b3440; }
+#loader.done { opacity: 0; visibility: hidden; }
+.ld-title { font-size: 64px; font-weight: 700; letter-spacing: .02em; }
+.ld-sub { font-size: 22px; color: #3a4350; margin-top: -14px; }
+.ld-bar { width: min(420px, 70vw); height: 6px; border-radius: 3px; background: rgba(43, 52, 64, .12); overflow: hidden; }
+.ld-bar i { display: block; height: 100%; width: 0; background: #3b82f6; border-radius: 3px; transition: width .15s linear; }
+.ld-step { font: 500 14px/1 'Jost', system-ui, sans-serif; color: #4e5866; min-height: 14px; }
+
+/* the scroll track: its height is set from the story length; the stage sticks to the viewport while it scrolls past */
+#track { position: relative; }
+.sc-sticky { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: #f6f7f9; }
+#story { position: absolute; inset: 0; touch-action: pan-y; cursor: grab; }
+#story.dragging { cursor: grabbing; }
+#story .st-stage { will-change: transform; }
+#wall { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; pointer-events: none; background: #f6f7f9; }
+
+/* first screen: the title over the photo, gone after the first scroll */
+.sc-intro { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; pointer-events: none;
+  background: radial-gradient(ellipse at center, rgba(246, 247, 249, .9) 0%, rgba(246, 247, 249, .72) 55%, rgba(246, 247, 249, .4) 100%);
+  font-family: 'Jost', system-ui, sans-serif; color: #2b3440; text-align: center; will-change: opacity, transform; }
+.sc-intro h1 { font-size: clamp(56px, 9vw, 140px); margin: 0; line-height: 1; letter-spacing: .01em; }
+.sc-intro p { font-size: clamp(20px, 2.4vw, 38px); margin: 14px 0 0; color: #353e4b; font-weight: 600; }
+.sc-intro .sc-more { margin-top: 46px; font: 600 15px/1 'Jost', system-ui, sans-serif; color: #4e5866; letter-spacing: .08em; text-transform: uppercase; }
+.sc-intro .sc-more::after { content: ''; display: block; width: 14px; height: 14px; margin: 14px auto 0; border-right: 2.5px solid #4e5866; border-bottom: 2.5px solid #4e5866;
+  transform: rotate(45deg); animation: sc-bob 1.6s ease-in-out infinite; }
+@keyframes sc-bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 7px; } }
+
+/* the faded title screen lets clicks through to the 3D */
+.sc-intro.gone, .sc-intro.gone * { pointer-events: none !important; }
+
+/* the hand: shows that the cloud can be turned (the cloud sways with it while the viewer rests here) */
+.sc-hand { position: absolute; left: 50%; top: 56%; z-index: 3; pointer-events: none; opacity: 0; transform: translate(-50%, -50%) scale(.9);
+  transition: opacity .45s ease, transform .45s cubic-bezier(.2, 1.4, .4, 1); display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.sc-hand.on { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+.sc-hand-arc { width: 240px; height: 60px; overflow: visible; }
+.sc-hand-arc path { fill: none; stroke: #fff; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 2px 4px rgba(15, 23, 42, .45)); }
+.sc-hand-ico { width: 74px; height: 74px; margin-top: -14px; overflow: visible; will-change: transform; }
+.sc-hand-ico path { fill: #fff; stroke: #2b3440; stroke-width: 3; stroke-linejoin: round; filter: drop-shadow(0 4px 8px rgba(15, 23, 42, .4)); }
+.sc-hand-t { margin-top: 10px; font: 600 15px/1 'Jost', system-ui, sans-serif; color: #2b3440; background: rgba(255, 255, 255, .94); padding: 10px 16px;
+  border-radius: 999px; box-shadow: 0 4px 16px rgba(15, 23, 42, .18); letter-spacing: .02em; white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { .sc-hand { transition: opacity .3s ease; } }
+
+/* small chrome: progress and the drag hint */
+.sc-progress { position: absolute; left: 0; top: 0; height: 3px; width: 100%; background: rgba(43, 52, 64, .08); z-index: 3; pointer-events: none; }
+.sc-progress i { display: block; height: 100%; width: 100%; background: #3b82f6; transform-origin: 0 50%; transform: scaleX(0); }
+.sc-drag { position: absolute; left: 50%; top: 18px; transform: translateX(-50%); z-index: 3; pointer-events: none; opacity: 0; transition: opacity .4s ease;
+  font: 600 14px/1 'Jost', system-ui, sans-serif; color: #2b3440; background: rgba(255, 255, 255, .92); padding: 10px 16px; border-radius: 999px;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, .16); letter-spacing: .02em; }
+.sc-drag.on { opacity: 1; }
+
+/* after the film */
+.sc-end { min-height: 70vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 80px 24px;
+  font-family: 'Jost', system-ui, sans-serif; color: #2b3440; }
+.sc-end h2 { font-size: clamp(40px, 6vw, 84px); margin: 0; }
+.sc-end p { font-size: clamp(18px, 2vw, 28px); color: #353e4b; margin: 12px 0 30px; font-weight: 600; }
+.sc-end a { font: 600 16px/1 'Jost', system-ui, sans-serif; color: #fff; background: #3b82f6; padding: 14px 22px; border-radius: 999px; text-decoration: none; }
+
+/* cheap glass while scrolling: the cards are near-opaque anyway, so the refraction filter (re-run on every frame over a
+   moving WebGL canvas) is replaced by the same tint and shadow; ?glass brings the full effect back */
+html.lg-lite .st-stage .lg { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+html.lg-lite .st-stage .lg::after { display: none; }
+
+@media (max-width: 600px) {
+  .sc-drag { white-space: nowrap; top: 14px; }
+  .sc-hand { top: 50%; }
+  .sc-hand-arc { width: 180px; height: 45px; }
+  .sc-hand-ico { width: 58px; height: 58px; }
+}

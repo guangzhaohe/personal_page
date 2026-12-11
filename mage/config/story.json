@@ -1,0 +1,403 @@
+{
+  "stage": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "background": "#f6f7f9"
+  },
+  "hero": "HAMMER_02639",
+  "objects": [
+    "track_001",
+    "track_002",
+    "track_004"
+  ],
+  "style": {
+    "font": "Jost",
+    "ink": "#2b3440",
+    "accent": "#3b82f6",
+    "captionSize": 50,
+    "subSize": 32,
+    "captionX": 0.5,
+    "captionY": 0.885,
+    "labelSize": 24,
+    "pointBoost": 2.3,
+    "dimColors": {
+      "height": "#8b5cf6",
+      "length": "#ec4899",
+      "width": "#f59e0b"
+    },
+    "maskColor": "#3b82f6",
+    "maskOpacity": 0.16,
+    "transition": 0.45,
+    "focusZoomMax": 1.7,
+    "leftRegion": [
+      740,
+      0,
+      1180,
+      1080
+    ],
+    "edgeCull": 0.05,
+    "edgeRadius": 2,
+    "edgeTurn": 0.18
+  },
+  "plot": {
+    "x": 0.19,
+    "y": 0.52,
+    "w": 640,
+    "h": 560,
+    "minRange": 0.3,
+    "maxRange": 1.2
+  },
+  "intro": {
+    "enabled": false,
+    "dur": 2.5,
+    "title": "MAGE",
+    "subtitle": "Metric depth from accidental rulers"
+  },
+  "shots": [
+    {
+      "id": "open",
+      "dur": 3.2,
+      "videoOnly": true,
+      "caption": "",
+      "sub": "",
+      "hold": 0.9,
+      "zoom": [
+        0.6,
+        2.5
+      ],
+      "fade": [
+        2.2,
+        3.0
+      ]
+    },
+    {
+      "id": "photo",
+      "dur": 2.0,
+      "caption": "How big, and how far away, is everything in this photo?",
+      "sub": "",
+      "rest": [
+        0.95
+      ]
+    },
+    {
+      "id": "relative",
+      "dur": 5.6,
+      "caption": "Relative depth recovers the shape, but not the metric size",
+      "sub": "",
+      "depthMix": 0.85,
+      "unknownRuler": true,
+      "camera": [
+        {
+          "u": 0,
+          "yaw": 0,
+          "pitch": 0,
+          "dist": 1,
+          "zoom": 1
+        },
+        {
+          "u": 0.34,
+          "yaw": 0,
+          "pitch": 0,
+          "dist": 1,
+          "zoom": 1
+        },
+        {
+          "u": 0.66,
+          "yaw": -0.26,
+          "pitch": 0.1,
+          "dist": 0.92,
+          "zoom": 1
+        },
+        {
+          "u": 0.84,
+          "yaw": 0,
+          "pitch": 0,
+          "dist": 1,
+          "zoom": 1
+        },
+        {
+          "u": 1,
+          "yaw": 0,
+          "pitch": 0,
+          "dist": 1,
+          "zoom": 1
+        }
+      ],
+      "phases": {
+        "sweep": [
+          0.35,
+          1.85
+        ],
+        "lift": [
+          1.9,
+          3.6
+        ],
+        "colorOut": [
+          4.8,
+          5.5
+        ],
+        "unknown": [
+          2.6,
+          4.4
+        ]
+      },
+      "rest": [
+        3.9
+      ]
+    },
+    {
+      "id": "first",
+      "dur": 3.6,
+      "caption": "Find Accidental Rulers: everyday objects of known size",
+      "sub": "",
+      "fill": 0.42,
+      "focusDur": 1.1,
+      "maskAt": 0.35,
+      "rulerStart": 1.0,
+      "rulerGap": 1.3,
+      "rulerDur": 1.3,
+      "rest": [
+        3.1
+      ]
+    },
+    {
+      "id": "search",
+      "dur": 7.0,
+      "caption": "Look up its real size on the web",
+      "sub": "",
+      "query": "JUNG AS 500 rocker dimensions",
+      "winX": 0.5,
+      "winY": 0.455,
+      "winW": 1280,
+      "winH": 790,
+      "zoom": 2.6,
+      "veil": 0.6,
+      "phases": {
+        "in": [
+          0,
+          0.45
+        ],
+        "type": [
+          0.5,
+          1.6
+        ],
+        "load": [
+          1.85,
+          2.35
+        ],
+        "scroll": [
+          2.45,
+          3.55
+        ],
+        "zoom": [
+          3.55,
+          4.45
+        ],
+        "mark": [
+          4.45,
+          5.0
+        ],
+        "tag": [
+          5.0,
+          5.4
+        ],
+        "out": [
+          6.3,
+          6.9
+        ]
+      },
+      "rest": [
+        1.65,
+        5.5
+      ]
+    },
+    {
+      "id": "vote",
+      "dur": 4.0,
+      "caption": "Each Accidental Ruler casts one vote for the scene's scale",
+      "sub": "",
+      "flyDur": 0.9,
+      "fill": 0,
+      "showAt": 0.15,
+      "flyAt": 1.4,
+      "rest": [
+        0.95,
+        3.5
+      ]
+    },
+    {
+      "id": "more",
+      "dur": 6.0,
+      "caption": "Every other ruler in the scene adds a vote of its own",
+      "sub": "",
+      "accel": 0.66,
+      "overlap": 0.55,
+      "fill": 0.9,
+      "fill2": 0,
+      "rest": [
+        5.4
+      ]
+    },
+    {
+      "id": "fit",
+      "dur": 5.0,
+      "caption": "Combining all the votes gives the maximum a posteriori scale",
+      "sub": "",
+      "fill": 0,
+      "rest": [
+        4.4
+      ]
+    },
+    {
+      "id": "metric",
+      "dur": 6.5,
+      "caption": "Metric depth",
+      "sub": "",
+      "depthMix": 0.0,
+      "showError": true,
+      "phases": {
+        "flip": 0.25,
+        "plotOut": 0.5,
+        "viewAt": 0.7,
+        "cloud": [
+          1.0,
+          1.8
+        ],
+        "badge": 2.2,
+        "err": [
+          3.3,
+          4.5
+        ],
+        "home": [
+          5.2,
+          6.3
+        ]
+      },
+      "camera": [
+        {
+          "u": 0.0,
+          "yaw": 0,
+          "pitch": 0,
+          "dist": 1,
+          "zoom": 1
+        },
+        {
+          "u": 0.2,
+          "yaw": 0,
+          "pitch": 0,
+          "dist": 1,
+          "zoom": 1
+        },
+        {
+          "u": 0.52,
+          "yaw": 0.24,
+          "pitch": 0.1,
+          "dist": 0.92,
+          "zoom": 1
+        },
+        {
+          "u": 0.8,
+          "yaw": 0,
+          "pitch": 0,
+          "dist": 1,
+          "zoom": 1
+        }
+      ],
+      "rest": [
+        3.0,
+        4.4
+      ]
+    },
+    {
+      "id": "grid",
+      "dur": 16.0,
+      "caption": "Every kind of scene has Accidental Rulers",
+      "sub": "",
+      "title": "MAGE",
+      "subtitle": "Metric Agentic Geometry Estimation using Accidental Rulers",
+      "hold": 3.0,
+      "zoomDelay": 0.8,
+      "accel": 2.3,
+      "heroDepthAt": 1.0,
+      "tileEnd": "depth",
+      "gap": 0.03,
+      "jitter": 0.3,
+      "lead": 1.2,
+      "labelMinW": 150,
+      "tail": 0.6,
+      "minDur": 1.4,
+      "maxDur": 8,
+      "maxRulers": 6,
+      "heroSweep": 1.0
+    }
+  ],
+  "rulerFix": {
+    "0": {
+      "p0": [
+        0.5578,
+        0.2665
+      ],
+      "p1": [
+        0.60573,
+        0.2695
+      ]
+    },
+    "1": {
+      "p0": [
+        0.65283,
+        0.21902
+      ],
+      "p1": [
+        0.65046,
+        0.33281
+      ]
+    },
+    "2": {
+      "p0": [
+        0.62507,
+        0.27385
+      ],
+      "p1": [
+        0.67776,
+        0.27824
+      ]
+    },
+    "3": {
+      "p0": [
+        0.83883,
+        0.38034
+      ],
+      "p1": [
+        0.82019,
+        0.77643
+      ]
+    }
+  },
+  "scroll": {
+    "pxPerSec": 200,
+    "intro": 0.6,
+    "spring": 6,
+    "snap": 9,
+    "rates": {
+      "photo": 1.6,
+      "relative": 1.3,
+      "first": 1.4,
+      "search": 1.1,
+      "vote": 1.4,
+      "more": 1.1,
+      "fit": 1.3,
+      "metric": 1.1,
+      "grid": 0.8
+    },
+    "magnet": {
+      "range": 0.2,
+      "back": 0.05,
+      "delay": 260,
+      "dur": 700
+    }
+  },
+  "nameFix": {
+    "track_002": "dimmer switch plate"
+  }
+}

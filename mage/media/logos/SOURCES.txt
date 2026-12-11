@@ -1,0 +1,5 @@
+Institution logos (trademarks of their owners), from Wikimedia Commons:
+google_deepmind.svg   File:Google DeepMind 2026.svg
+cornell_wordmark.svg  File:Cornell University logo.svg
+cornell_seal.png      File:Cornell University Logo.png (cropped, downsized to 240 px)
+deepmind_symbol.svg   File:DeepMind new logo.svg (symbol only: its first two paths, cropped)

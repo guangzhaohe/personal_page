@@ -1,0 +1,186 @@
+/* Jost (SIL OFL, assets/fonts/Jost-OFL.txt): the one typeface of the film and the page */
+@font-face { font-family: 'Jost'; src: url('../assets/fonts/Jost-latin.woff2') format('woff2'); font-weight: 100 900; font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Jost'; src: url('../assets/fonts/Jost-latin-ext.woff2') format('woff2'); font-weight: 100 900; font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+/* Story player v2 (fixed 1920x1080 stage) + page chrome + editor. Base palette/glass from base.css (MAGE site). */
+.st-root { position: relative; width: 100%; overflow: hidden; border-radius: 18px; box-shadow: var(--shadow); background: #f6f7f9; }
+.st-stage { position: absolute; left: 0; top: 0; transform-origin: 0 0; overflow: hidden; color: var(--st-ink); font-family: var(--st-font); }
+.st-grid { position: absolute; inset: 0; width: 100%; height: 100%; }
+.st-hero { position: absolute; inset: 0; transform-origin: 0 0; }
+
+.st-gl { position: absolute; inset: 0; width: 100%; height: 100%; }
+.st-view { position: absolute; left: 0; top: 0; width: 100%; height: 100%; transform-origin: 0 0; }
+.st-photo, .st-imglayer { position: absolute; }
+.st-photo { object-fit: fill; pointer-events: none; max-width: none; max-height: none; }   /* wide photos are wider than the stage */
+.st-dim { position: absolute; inset: 0; background: #eef0f3; pointer-events: none; opacity: 0; }
+/* anchor object highlight: a vector outline (white under-stroke + coloured line, constant width at any zoom) and a light,
+   mostly transparent tint, so the object itself stays visible */
+.st-masks { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.st-mk { opacity: 0; transform-box: fill-box; transform-origin: 50% 50%; }
+.st-mk-fill { fill: var(--c); stroke: none; opacity: .16; }
+.st-mk-rim, .st-mk-line { fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.st-mk-rim { stroke: #fff; stroke-width: 7; stroke-opacity: .85; }
+.st-mk-line { stroke: var(--c); stroke-width: 3; }
+
+/* rulers + labels, screen coordinates */
+.st-rl, .st-rlhtml { position: absolute; inset: 0; pointer-events: none; }
+.st-rlsvg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.st-halo { stroke-width: 9; stroke-linecap: round; stroke-opacity: .95; }
+.st-line { stroke-width: 5; stroke-linecap: round; }
+.st-line.dashed { stroke-dasharray: 10 10; }
+.st-lead { stroke-width: 2; stroke-dasharray: 3 5; opacity: 0; }
+.st-ep { position: absolute; left: 0; top: 0; --d: 16px; width: var(--d); height: var(--d); margin: calc(var(--d) / -2) 0 0 calc(var(--d) / -2); border-radius: 50%;
+  background: var(--c); box-shadow: 0 0 0 2.5px #fff, 0 1px 5px 1px rgba(0, 0, 0, .4); pointer-events: none; }
+.st-rpill, .st-tag-obj { position: absolute; left: 0; top: 0; font-size: calc(var(--st-label) * 1.4); padding: 0 4px; opacity: 0; transform-origin: 50% 50%; }
+.st-tag-obj { font-size: calc(var(--st-label) * 1.3); }
+/* plain text labels: no capsule, a white halo keeps them legible on any photo */
+.st-txt { color: var(--c); font-weight: 800; white-space: nowrap; line-height: 1.15; letter-spacing: .01em; font-variant-numeric: tabular-nums;
+  /* mostly colour, a slim white edge (half of the stroke shows outside the glyph), a soft shadow to lift it off white */
+  -webkit-text-stroke: 4px #fff; paint-order: stroke fill; text-shadow: 0 1px 4px rgba(0, 0, 0, .35); }
+
+.st-ui { position: absolute; inset: 0; pointer-events: none; }
+.st-ui > * { position: absolute; }
+
+.st-caption { text-align: center; padding: 18px 42px 20px; border-radius: 28px; white-space: nowrap; --tint: rgba(255, 255, 255, .88); transform-origin: 50% 50%; }
+.st-cap-main { font-size: var(--st-cap); font-weight: 600; line-height: 1.1; letter-spacing: 0; }
+.st-cap-sub { font-size: var(--st-sub); color: var(--muted); font-weight: 600; margin-top: 6px; }
+.st-cap-sub:empty { display: none; }
+
+.st-title { left: 50%; top: 50%; text-align: center; white-space: nowrap; padding: 36px 76px 42px; border-radius: 40px; --tint: rgba(255, 255, 255, .92); }
+.st-title-main { font-size: 132px; font-weight: 700; line-height: 1.02; }
+.st-title-sub { font-size: 44px; color: var(--muted); font-weight: 600; margin-top: 14px; }
+.st-title-sub:empty { display: none; }
+.st-title-logos { display: flex; align-items: center; justify-content: center; gap: 60px; margin-top: 28px; }
+.st-title-logos .st-aff { display: inline-flex; align-items: center; gap: 14px; }
+.st-title-logos img { display: block; }
+.st-title-logos .logo-dm { height: 52px; }
+.st-title-logos .logo-gdm { height: 36px; margin-left: 2px; }
+.st-title-logos .logo-seal { height: 66px; }
+.st-title-logos .logo-cu { height: 36px; margin-left: 2px; }
+.st-counter { right: 40px; bottom: 30px; font-size: 38px; font-weight: 700; color: var(--st-ink); opacity: 0; font-variant-numeric: tabular-nums; padding: 8px 24px 10px; border-radius: 22px; --tint: rgba(255,255,255,.7); }
+
+/* browser window */
+.br-win { border-radius: 22px; overflow: hidden; --tint: rgba(255, 255, 255, .92); transform-origin: 50% 50%; opacity: 0; }
+.br-bar { height: 58px; display: flex; align-items: center; gap: 18px; padding: 0 20px; }
+.br-dots { display: flex; gap: 9px; }
+.br-dots i { width: 15px; height: 15px; border-radius: 50%; background: #ff5f57; display: block; }
+.br-dots i:nth-child(2) { background: #febc2e; } .br-dots i:nth-child(3) { background: #28c840; }
+.br-url { flex: 1; height: 38px; border-radius: 19px; background: rgba(255,255,255,.85); box-shadow: inset 0 0 0 1px rgba(43,52,64,.10); display: flex; align-items: center; gap: 10px; padding: 0 18px; font: 21px/1 'Jost', system-ui, sans-serif; color: #2b3440; overflow: hidden; white-space: nowrap; }
+.br-lock { width: 12px; height: 14px; border-radius: 3px; background: #6b7280; position: relative; flex: none; margin-top: 4px; }
+.br-lock::before { content: ''; position: absolute; left: 2px; top: -7px; width: 8px; height: 9px; border: 2px solid #6b7280; border-bottom: 0; border-radius: 5px 5px 0 0; box-sizing: border-box; }
+.br-urltext b { font-weight: 600; }
+.br-path { color: #7b8494; }
+.br-q { color: #2b3440; }
+.br-caret { display: inline-block; width: 2px; height: 24px; background: var(--st-accent); vertical-align: middle; margin-left: 2px; }
+.br-load { position: absolute; left: 0; right: 0; top: 56px; height: 4px; background: var(--st-accent); transform-origin: 0 50%; transform: scaleX(0); z-index: 3; }
+.br-view { position: absolute; left: 0; right: 0; top: 58px; bottom: 0; overflow: hidden; background: #fff; }
+.br-page { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+/* the search home page: a word mark and one big search box in the middle */
+.br-home { position: absolute; inset: 0; background: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 34px;
+  padding-bottom: 60px; transform-origin: 50% 50%; font-family: 'Jost', system-ui, sans-serif; }
+.br-logo { font: 500 112px/1 var(--st-font); letter-spacing: -.02em; }
+.br-box { width: 760px; height: 74px; border-radius: 37px; background: #fff; box-shadow: 0 2px 10px rgba(32, 33, 36, .14), 0 0 0 1px rgba(43, 52, 64, .12);
+  display: flex; align-items: center; gap: 18px; padding: 0 30px; font-size: 30px; color: #2b3440; white-space: nowrap; overflow: hidden; }
+.br-mag { width: 22px; height: 22px; border: 3.5px solid #7b8494; border-radius: 50%; position: relative; flex: none; box-sizing: border-box; margin-top: -4px; }
+.br-mag::after { content: ''; position: absolute; width: 3.5px; height: 11px; background: #7b8494; border-radius: 2px; left: 15px; top: 14px; transform: rotate(-45deg); }
+.br-box .br-caret { height: 34px; }
+.br-btns { display: flex; gap: 16px; }
+.br-btns span { font-size: 21px; color: #3c4350; background: #f3f4f6; border-radius: 8px; padding: 12px 20px; }
+/* "Real-world size" tag over the circled value */
+.br-tag { position: absolute; left: 0; top: 0; z-index: 2; opacity: 0; transform-origin: 50% 100%; white-space: nowrap; pointer-events: none;
+  font: 700 26px/1 var(--st-font); color: #fff; background: var(--c, #ec4899); padding: 11px 18px 12px; border-radius: 14px;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, .25); }
+.br-tag::after { content: ''; position: absolute; left: 50%; bottom: -9px; margin-left: -10px; border: 10px solid transparent; border-top-color: var(--c, #ec4899); border-bottom: 0; }
+.br-img, .mc-img { display: block; max-width: none; }
+.br-mark { position: absolute; border-radius: 4px; background: color-mix(in srgb, var(--c, #f59e0b) 30%, transparent); mix-blend-mode: multiply; transform-origin: 0 50%; opacity: 0; }
+.br-ring { position: absolute; overflow: visible; opacity: 0; }
+.br-ring rect { fill: none; stroke-width: 3; stroke-dasharray: 100; stroke-linecap: round; }
+
+/* mini source cards */
+.mc { width: 340px; border-radius: 20px; padding: 12px 14px 14px; --tint: rgba(255, 255, 255, .93); transform-origin: 50% 50%; opacity: 0; }
+.mc-head { display: flex; align-items: center; gap: 8px; font: 600 17px/1.2 'Jost', system-ui, sans-serif; color: #2b3440; margin-bottom: 8px; }
+.mc-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--st-accent); }
+.mc-view { position: relative; width: 300px; height: 130px; overflow: hidden; border-radius: 10px; background: #fff; box-shadow: inset 0 0 0 1px rgba(43,52,64,.1); margin: 0 auto; }
+.mc-page { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+
+.mc-crop { display: block; width: 300px; height: 130px; object-fit: cover; border-radius: 10px; margin: 0 auto; background: #fff; }
+.mc-model { font-size: 19px; line-height: 1.2; color: var(--muted); margin: 8px 2px 8px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.mc-vals { display: flex; flex-wrap: wrap; gap: 6px; }
+.st-cardval { font-size: 21px; font-weight: 800; color: var(--c); }
+.st-fly { font-size: 36px; padding: 0 4px; opacity: 0; left: 0; top: 0; }
+
+/* plot */
+.st-plot { border-radius: 26px; --tint: rgba(255, 255, 255, .9); }
+.st-plot-svg { width: 100%; height: 100%; overflow: visible; }
+.st-axis { stroke: var(--st-ink); stroke-width: 2; }
+.st-tick { font-size: 22px; text-anchor: middle; fill: var(--muted); }
+.st-xlabel { font-size: 22px; text-anchor: middle; fill: var(--faint); }
+.st-ptitle { font-size: 30px; font-weight: 700; fill: var(--st-ink); }
+.st-pcount { font-size: 26px; font-weight: 700; fill: var(--muted); text-anchor: end; }
+.st-plegend { font-size: 19px; fill: var(--faint); text-anchor: end; opacity: 0; }
+.st-formula { font-size: 25px; font-weight: 700; fill: var(--st-ink); text-anchor: middle; opacity: 0; }
+.st-curve { fill: none; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.st-curve.out { stroke-dasharray: 6 8; opacity: .35; }
+.st-prior { fill: none; stroke: #7b8494; stroke-width: 2.5; stroke-dasharray: 7 7; opacity: 0; }
+.st-post { fill: none; stroke: var(--st-ink); stroke-width: 6; stroke-linecap: round; }
+.st-postfill { fill: rgba(43, 52, 64, .10); stroke: none; }
+.st-markline { stroke: var(--st-ink); stroke-width: 2.5; stroke-dasharray: 5 6; }
+.st-markdot { fill: #fff; stroke: var(--st-ink); stroke-width: 4; }
+.st-combdot { fill: #fff; stroke: var(--st-ink); stroke-width: 3.5; opacity: 0; }
+.st-comblab { font-size: 26px; font-weight: 600; text-anchor: middle; fill: var(--st-ink); opacity: 0; }
+.st-marklab { font-size: 30px; font-weight: 700; text-anchor: middle; fill: var(--st-ink); }
+
+.st-badge { left: 60px; bottom: 60px; border-radius: 24px; padding: 18px 26px; --tint: rgba(255, 255, 255, .92); min-width: 460px; opacity: 0; }
+.st-badge-row { display: flex; justify-content: space-between; align-items: baseline; gap: 30px; font-size: 28px; line-height: 1.5; }
+.st-badge-v { font-weight: 700; font-size: 36px; }
+.st-badge-v small { font-size: 22px; font-weight: 600; color: var(--muted); margin-right: 6px; letter-spacing: .02em; }
+.st-badge-v.bad { color: var(--red); }
+.st-badge-v.good { color: var(--green); }
+.st-badge-foot { font-size: 18px; color: var(--faint); margin-top: 4px; }
+
+/* render mode: no page chrome, stage at 1:1 */
+html.render, html.render body { margin: 0; background: #000; overflow: hidden; }
+html.render .st-root { border-radius: 0; box-shadow: none; width: 1920px; }
+html.render .page-chrome { display: none !important; }
+
+/* page */
+.st-page { max-width: 1240px; margin: 0 auto; padding: 32px 24px 80px; }
+.st-controls { display: flex; align-items: center; gap: 12px; margin-top: 14px; }
+.st-controls button { border: 0; border-radius: 999px; padding: 6px 16px; background: var(--panel2); cursor: pointer; }
+.st-controls input[type=range] { flex: 1; }
+.st-time { font: 14px ui-monospace, monospace; color: var(--muted); min-width: 110px; text-align: right; }
+.st-marks { position: relative; height: 18px; margin: 4px 0 0; }
+.st-marks span { position: absolute; top: 0; font-size: 11px; color: var(--faint); transform: translateX(2px); border-left: 1px solid var(--line); padding-left: 3px; white-space: nowrap; }
+
+/* editor */
+body.editing .st-page { max-width: none; margin: 0; padding: 16px 460px 40px 16px; }
+.ed-panel { position: fixed; right: 0; top: 0; bottom: 0; width: 440px; overflow: auto; background: #fff; border-left: 1px solid var(--line); font: 13px/1.4 system-ui, sans-serif; padding: 12px 14px 60px; z-index: 50; }
+.ed-panel h3 { font-size: 14px; margin: 14px 0 6px; }
+.ed-bar { display: flex; flex-wrap: wrap; gap: 6px; position: sticky; top: -12px; background: #fff; padding: 8px 0; z-index: 2; border-bottom: 1px solid var(--line); }
+.ed-bar button { font: 12px system-ui; border: 1px solid var(--line); background: var(--panel); border-radius: 8px; padding: 5px 10px; cursor: pointer; }
+.ed-bar button.primary { background: var(--blue); color: #fff; border-color: var(--blue); }
+.ed-status { font-size: 12px; color: var(--muted); width: 100%; min-height: 16px; }
+.ed-node { margin-left: 10px; border-left: 1px solid var(--line); padding-left: 8px; }
+.ed-node > summary { cursor: pointer; font-weight: 600; margin: 4px 0; color: var(--ink); }
+.ed-row { display: grid; grid-template-columns: 130px 1fr; align-items: center; gap: 6px; margin: 3px 0; }
+.ed-row label { color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ed-row input[type=text], .ed-row textarea { width: 100%; font: 12px system-ui; padding: 3px 6px; border: 1px solid var(--line); border-radius: 6px; }
+.ed-row .num { display: flex; gap: 6px; align-items: center; }
+.ed-row .num input[type=number] { width: 78px; font: 12px ui-monospace, monospace; padding: 2px 4px; border: 1px solid var(--line); border-radius: 6px; }
+.ed-row .num input[type=range] { flex: 1; }
+.ed-small { font-size: 11px; color: var(--faint); }
+.ed-scene-list { display: flex; flex-wrap: wrap; gap: 6px; }
+.ed-scene-list label { display: flex; gap: 4px; align-items: center; border: 1px solid var(--line); border-radius: 8px; padding: 3px 7px; }
+.ed-pick { outline: 2px dashed var(--blue); outline-offset: 2px; }
+body.editing .st-stage [data-edit] { pointer-events: auto; cursor: move; }
+body.editing .st-stage { cursor: grab; }
+html.render .st-page { padding: 0; margin: 0; max-width: none; }
+.st-bar { position: absolute; top: -2%; height: 104%; width: 6px; margin-left: -3px; background: #fff; border-radius: 3px; opacity: 0; pointer-events: none;
+  box-shadow: 0 0 10px 3px rgba(255,255,255,.95), 0 0 34px 10px color-mix(in srgb, var(--st-accent) 55%, transparent), 0 0 90px 24px color-mix(in srgb, var(--st-accent) 25%, transparent); }
+
+/* the film's secondary text: dark enough to read on every card */
+.st-stage { --muted: #353e4b; --faint: #4f5866; }
+/* browsers without refraction: keep the film's own (near-opaque) card tints instead of the generic frosted .55 */
+html:not(.lg-refract) .st-stage .st-caption, html:not(.lg-refract) .st-stage .st-plot { --tint: rgba(255, 255, 255, .88); }
+html:not(.lg-refract) .st-stage .st-title, html:not(.lg-refract) .st-stage .br-win, html:not(.lg-refract) .st-stage .st-badge, html:not(.lg-refract) .st-stage .mc { --tint: rgba(255, 255, 255, .92); }

@@ -1,0 +1,1 @@
+window.MAGE.data("robot/index",{"scenes":[{"id":"NYUv2_00207","title":"Robot vacuum","file":"data/robot/NYUv2_00207.js"},{"id":"KITTI_00766","title":"Parking","file":"data/robot/KITTI_00766.js"},{"id":"HAMMER_03107_grasp","title":"Robot grasp","file":"data/robot/HAMMER_03107_grasp.js"}]});

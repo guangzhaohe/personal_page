@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en" class="loading">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MAGE: Metric Agentic Geometry Estimation using Accidental Rulers</title>
+  <meta name="description" content="MAGE: an agent that measures accidental rulers to label metric depth, and a monocular metric depth model trained on its labels.">
+  <link rel="preload" href="assets/fonts/Jost-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css?v=20261211094101">
+  <link rel="stylesheet" href="css/story.css?v=20261211094101">
+  <link rel="stylesheet" href="css/scroll.css?v=20261211094101">
+  <link rel="stylesheet" href="css/public.css?v=20261211094101">
+  <script>
+    window.MAGE_V = "20261211094101";
+    window.MODE = 'scroll';
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  </script>
+</head>
+<body>
+<div id="loader">
+  <div class="ld-bg" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="ld-card">
+    <div class="ld-title">MAGE</div>
+    <div class="ld-sub">Metric Agentic Geometry Estimation using Accidental Rulers</div>
+    <!-- the progress bar is a ruler being measured: scroll.js sets the fill width, public.js reads it off in metres -->
+    <div class="ld-ruler" aria-hidden="true">
+      <div class="ld-ticks"></div>
+      <div class="ld-bar"><i><span class="ld-bead"></span><span class="ld-read">0.00 m</span></i></div>
+      <span class="ld-bead ld-bead0"></span>
+    </div>
+    <div class="ld-step" role="status">Loading</div>
+    <a class="ld-skip" href="results.html">Skip intro</a>
+  </div>
+  <div class="ld-logos" aria-hidden="true"><img src="media/logos/deepmind_symbol.svg" alt="" class="d"><img src="media/logos/google_deepmind.svg" alt="" class="g"><img src="media/logos/cornell_seal.png" alt="" class="s"><img src="media/logos/cornell_wordmark.svg" alt="" class="c"></div>
+</div>
+
+<!-- the second floor: the scroll film (from video/site/scroll.html). It folds away once it has been scrolled past
+     and comes back by pulling down at the top of the page. -->
+<div id="floor">
+<div id="track">
+  <div class="sc-sticky">
+    <div id="story"></div>
+    <video id="wall" muted playsinline preload="auto" disablepictureinpicture></video>
+    <div class="sc-intro">
+      <h1>MAGE</h1>
+      <p class="sc-title">Metric Agentic Geometry Estimation using Accidental Rulers</p>
+      <p class="sc-authors">
+        <span><a href="https://guangzhaohe.com" target="_blank" rel="noopener">Guangzhao He</a><sup>1,2</sup></span> <span><a href="https://jinlinyi.github.io/" target="_blank" rel="noopener">Linyi Jin</a><sup>1</sup></span> <span><a href="https://pratulsrinivasan.github.io/" target="_blank" rel="noopener">Pratul P. Srinivasan</a><sup>1</sup></span> <span><a href="https://www.cs.cornell.edu/~he93/" target="_blank" rel="noopener">Hadar Averbuch-Elor</a><sup>2</sup></span><br class="author-br">
+        <span><a href="https://www.cs.cornell.edu/~weichiu/" target="_blank" rel="noopener">Wei-Chiu Ma</a><sup>2</sup></span> <span><a href="https://grgkopanas.github.io/" target="_blank" rel="noopener">George Kopanas</a><sup>1</sup></span> <span><a href="https://www.cs.cornell.edu/~snavely/" target="_blank" rel="noopener">Noah Snavely</a><sup>1</sup></span> <span><a href="https://holynski.org/" target="_blank" rel="noopener">Aleksander Hołyński</a><sup>1</sup></span><br class="author-br">
+        <span><a href="https://jonbarron.info/" target="_blank" rel="noopener">Jonathan T. Barron</a><sup>1</sup></span> <span><a href="https://henzler.github.io/" target="_blank" rel="noopener">Philipp Henzler</a><sup>1</sup></span> <span><a href="https://dorverbin.github.io/" target="_blank" rel="noopener">Dor Verbin</a><sup>1</sup></span>
+      </p>
+      <div class="affils sc-affils">
+        <a class="aff" href="https://deepmind.google/" target="_blank" rel="noopener"><sup>1</sup><img class="logo-dm" src="media/logos/deepmind_symbol.svg" alt=""><img class="logo-gdm" src="media/logos/google_deepmind.svg" alt="Google DeepMind"></a>
+        <a class="aff" href="https://www.cornell.edu/" target="_blank" rel="noopener"><sup>2</sup><img class="logo-seal" src="media/logos/cornell_seal.png" alt=""><img class="logo-cu" src="media/logos/cornell_wordmark.svg" alt="Cornell University"></a>
+      </div>
+      <div class="sc-more">Scroll</div>
+    </div>
+    <div class="sc-progress"><i></i></div>
+    <div class="sc-drag">Drag to look around in 3D</div>
+    <a class="sc-skip" href="#top">Skip intro</a>
+  </div>
+</div>
+</div>
+<div class="floor-peek" aria-hidden="true"><div class="fp-in"><span class="fp-arrow"></span><span class="fp-t">Pull down to replay the intro</span></div></div>
+
+<div id="ground">
+<nav class="topnav lg" data-lg-magnify="0.03" data-lg-frost="5" aria-label="Sections">
+  <a href="#top" class="brand">MAGE</a>
+  <div class="navlinks">
+    <a href="#agent">Agent</a>
+    <a href="#mage">MAGE</a>
+    <a href="#applications">Applications</a>
+  </div>
+</nav>
+
+<header id="top" class="hero pub-hero">
+  <h1><span class="accent">MAGE</span>: Metric Agentic Geometry Estimation<br>using Accidental Rulers</h1>
+  <!-- authors and affiliations as in the paper (2027_CVPR_MetricAgent/arxiv.tex) -->
+  <p class="authors">
+    <span><a href="https://guangzhaohe.com" target="_blank" rel="noopener">Guangzhao He</a><sup>1,2</sup></span> <span><a href="https://jinlinyi.github.io/" target="_blank" rel="noopener">Linyi Jin</a><sup>1</sup></span> <span><a href="https://pratulsrinivasan.github.io/" target="_blank" rel="noopener">Pratul P. Srinivasan</a><sup>1</sup></span> <span><a href="https://www.cs.cornell.edu/~he93/" target="_blank" rel="noopener">Hadar Averbuch-Elor</a><sup>2</sup></span><br class="author-br">
+    <span><a href="https://www.cs.cornell.edu/~weichiu/" target="_blank" rel="noopener">Wei-Chiu Ma</a><sup>2</sup></span> <span><a href="https://grgkopanas.github.io/" target="_blank" rel="noopener">George Kopanas</a><sup>1</sup></span> <span><a href="https://www.cs.cornell.edu/~snavely/" target="_blank" rel="noopener">Noah Snavely</a><sup>1</sup></span> <span><a href="https://holynski.org/" target="_blank" rel="noopener">Aleksander Hołyński</a><sup>1</sup></span><br class="author-br">
+    <span><a href="https://jonbarron.info/" target="_blank" rel="noopener">Jonathan T. Barron</a><sup>1</sup></span> <span><a href="https://henzler.github.io/" target="_blank" rel="noopener">Philipp Henzler</a><sup>1</sup></span> <span><a href="https://dorverbin.github.io/" target="_blank" rel="noopener">Dor Verbin</a><sup>1</sup></span>
+  </p>
+  <div class="affils">
+    <a class="aff" href="https://deepmind.google/" target="_blank" rel="noopener"><sup>1</sup><img class="logo-dm" src="media/logos/deepmind_symbol.svg" alt=""><img class="logo-gdm" src="media/logos/google_deepmind.svg" alt="Google DeepMind"></a>
+    <a class="aff" href="https://www.cornell.edu/" target="_blank" rel="noopener"><sup>2</sup><img class="logo-seal" src="media/logos/cornell_seal.png" alt=""><img class="logo-cu" src="media/logos/cornell_wordmark.svg" alt="Cornell University"></a>
+  </div>
+  <div class="jump pub-links">
+    <a class="btn lg" href="#" data-todo>Paper</a>
+    <a class="btn lg" href="#" data-todo>arXiv</a>
+    <a class="btn lg" href="#" data-todo>Code</a>
+    <a class="btn lg" href="#" data-todo>Data</a>
+  </div>
+</header>
+
+<main>
+
+  <section class="wide pub-film">
+    <div class="film-frame">
+      <video id="film" src="media/film.mp4" poster="media/film_poster.jpg" muted playsinline loop preload="metadata"
+             aria-label="Overview video: from one photo and a few accidental rulers to metric depth"></video>
+    </div>
+  </section>
+
+  <section id="agent" class="wide">
+    <div class="story-intro">
+      <h2><span class="num c-blue">1</span>The agent</h2>
+      <p class="story-lead">Our agent takes in relative depth and estimates its metric scale by finding everyday <b>accidental rulers</b> in the image, measuring them in 3D, and looking up their real dimensions online.</p>
+    </div>
+
+    <div class="viz-head">
+      <ol class="flow">
+        <li><span class="fi c-blue"></span>Find rulers</li>
+        <li><span class="fi c-purple"></span>Measure them</li>
+        <li><span class="fi c-magenta"></span>Look up sizes online</li>
+        <li><span class="fi c-pink"></span>Solve for scale</li>
+      </ol>
+      <p class="pub-lead">Hover a ruler for its source, click to toggle it, or drag endpoints to measure.</p>
+    </div>
+    <div class="library" id="lib-agent" data-kind="agent">
+      <div class="placeholder"><span>Loading</span></div>
+    </div>
+
+    <div class="res-group">
+      <div class="res-block">
+        <div class="res-text">
+          <h3>Calibrated confidence</h3>
+          <p>Drag the variance threshold to see tighter confidence lower agent error to ~4%, while baselines stay flat on the same scenes.</p>
+        </div>
+        <div class="res-card" id="res-curve"><div class="placeholder"><span>Loading</span></div></div>
+      </div>
+
+      <div class="res-block">
+        <div class="res-text">
+          <h3>Agent vs image &amp; video models</h3>
+          <p>On accepted cases the agent cuts error by 41% over image models and 46% over video models, while remaining lowest overall with baseline fallback.</p>
+        </div>
+        <div class="res-card" id="res-agent"><div class="placeholder"><span>Loading</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="mage" class="wide">
+    <div class="story-intro">
+      <h2><span class="num c-purple">2</span>MAGE</h2>
+      <p class="story-lead">To amortize the agent into a fast single-image model, we run it on <b>2.3 million video clips</b> to curate <b>100K</b> metric depth frames and train <b>MAGE</b> on top of MoGe-3 for instant metric depth.</p>
+    </div>
+
+    <p class="pub-lead">Compare MAGE against ground truth and baselines, switch to 3D, or drag endpoints to measure any distance.</p>
+    <div class="library" id="lib-mage" data-kind="mage">
+      <div class="placeholder"><span>Loading</span></div>
+    </div>
+
+    <div class="res-group">
+      <div class="res-block">
+        <div class="res-text">
+          <h3>Single-image metric depth</h3>
+          <p>Compare MAGE against 8 baselines across 7 benchmarks by switching the metric or dataset.</p>
+        </div>
+        <div class="res-card" id="res-bench"><div class="placeholder"><span>Loading</span></div></div>
+      </div>
+
+      <div class="res-block">
+        <div class="res-text">
+          <h3>Data scaling</h3>
+          <p>At fixed RulerDepth-100K quality, error drops steadily from 1K to 100K frames with no sign of saturation, pointing to further gains from labeling more videos.</p>
+        </div>
+        <div class="res-card" id="res-scale"><div class="placeholder"><span>Loading</span></div></div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="applications" class="wide">
+    <div class="story-intro">
+      <h2><span class="num c-pink">3</span>Applications</h2>
+    </div>
+
+    <div id="compose" class="app-sub">
+      <div class="app-head">
+        <h3>Compose at true scale</h3>
+        <p class="pub-lead">Drop objects from other photos into any scene with automatic metric scale matching.</p>
+      </div>
+      <div class="compose" id="compose-app">
+        <div class="placeholder"><span>Loading</span></div>
+      </div>
+    </div>
+
+    <!--
+    <div id="fit" class="app-sub">
+      <div class="app-head">
+        <h3>Will it fit?</h3>
+        <p class="pub-lead">Watch a real-size robot navigate each 3D scene to see whether the estimated scale lets it fit.</p>
+      </div>
+      <div class="robot" id="robot-app">
+        <div class="placeholder"><span>Loading</span></div>
+      </div>
+    </div>
+    -->
+
+    <div id="quiz" class="app-sub">
+      <div class="app-head">
+        <h3>Can you beat our method?</h3>
+        <p class="pub-lead">Guess real object sizes across five rounds against the agent and MAGE.</p>
+      </div>
+      <div class="quiz" id="quiz-app">
+        <div class="placeholder"><span>Loading</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="citation" class="pub-text pub-cite">
+    <h2>Citation</h2>
+    <div class="cite-box">
+      <button class="cite-copy" type="button" aria-label="Copy BibTeX">Copy</button>
+      <pre class="cite-code"><code>@article{he2026mage,
+  title   = {{MAGE}: Metric Agentic Geometry Estimation using Accidental Rulers},
+  author  = {He, Guangzhao and Jin, Linyi and Srinivasan, Pratul P. and Averbuch-Elor, Hadar and
+             Ma, Wei-Chiu and Kopanas, George and Snavely, Noah and Ho{\l}y{\'n}ski, Aleksander and
+             Barron, Jonathan T. and Henzler, Philipp and Verbin, Dor},
+  journal = {arXiv preprint},
+  year    = {2026}
+}</code></pre>
+    </div>
+  </section>
+
+  <section class="pub-text pub-ack">
+    <h2>Acknowledgments</h2>
+    <p>We thank <a href="https://hadizayer.github.io/" target="_blank" rel="noopener">Hadi Alzayer</a>, <a href="https://www.kylegenova.com/" target="_blank" rel="noopener">Kyle Genova</a>, Bharath Raj Nagoor Kani, <a href="https://research.google/people/jannekontkanen/" target="_blank" rel="noopener">Janne Kontkanen</a>, <a href="https://andrewhliu.github.io/" target="_blank" rel="noopener">Andrew Liu</a>, <a href="https://liubl1217.github.io/" target="_blank" rel="noopener">Benlin Liu</a>, <a href="https://araistrick.com/" target="_blank" rel="noopener">Alexander Raistrick</a>, <a href="https://szymanowiczs.github.io/" target="_blank" rel="noopener">Stanislaw Szymanowicz</a>, <a href="https://jefftan969.github.io/" target="_blank" rel="noopener">Jeff Tan</a>, and Haochen Wang for helpful discussions and feedback.</p>
+  </section>
+
+</main>
+
+<footer></footer>
+</div>
+
+<script src="js/vendor/three.min.js?v=20261211094101"></script>
+<script src="js/data.js?v=20261211094101"></script>
+<script src="js/public.js?v=20261211094101"></script>
+<script src="js/glass.js?v=20261211094101"></script>
+<script src="js/ui.js?v=20261211094101"></script>
+<script src="js/story.js?v=20261211094101"></script>
+<script src="js/scroll.js?v=20261211094101"></script>
+<script src="js/pc3d.js?v=20261211094101"></script>
+<script src="js/scaleplot.js?v=20261211094101"></script>
+<script src="js/library.js?v=20261211094101"></script>
+<script src="js/results.js?v=20261211094101"></script>
+<script src="js/compose.js?v=20261211094101"></script>
+<script src="js/robot.js?v=20261211094101"></script>
+<script src="js/quiz.js?v=20261211094101"></script>
+</body>
+</html>
