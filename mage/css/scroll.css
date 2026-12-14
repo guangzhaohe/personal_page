@@ -20,6 +20,16 @@ body { overscroll-behavior-y: none; }
 #story { position: absolute; inset: 0; touch-action: pan-y; cursor: grab; }
 #story.dragging { cursor: grabbing; }
 #story .st-stage { will-change: transform; }
+/* letterboxed windows: the stage's mirrored, blurred edges fill the bars (scroll.js), and the stage and wall video
+   feather into them */
+.sc-amb { position: absolute; display: none; pointer-events: none; }
+.sc-amb.css-blur { filter: blur(30px); }
+html.sc-letterbox .sc-amb { display: block; }
+html.sc-lb-y #story .st-stage, html.sc-lb-y #wall {
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(to bottom, transparent, #000 6%, #000 94%, transparent); }
+html.sc-lb-x #story .st-stage, html.sc-lb-x #wall {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent); mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent); }
+html.sc-letterbox #wall { background: transparent; object-fit: fill; }
 #wall { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; pointer-events: none; background: #f6f7f9; }
 
 /* first screen: the title over the photo, gone after the first scroll */
@@ -28,7 +38,7 @@ body { overscroll-behavior-y: none; }
   font-family: 'Jost', system-ui, sans-serif; color: #2b3440; text-align: center; will-change: opacity, transform; }
 .sc-intro h1 { font-size: clamp(56px, 9vw, 140px); margin: 0; line-height: 1; letter-spacing: .01em; }
 .sc-intro p { font-size: clamp(20px, 2.4vw, 38px); margin: 14px 0 0; color: #353e4b; font-weight: 600; }
-.sc-intro .sc-more { margin-top: 46px; font: 600 15px/1 'Jost', system-ui, sans-serif; color: #4e5866; letter-spacing: .08em; text-transform: uppercase; }
+.sc-intro .sc-more { margin-top: 46px; font: 600 15px/1 'Jost', system-ui, sans-serif; color: #4e5866; letter-spacing: .02em; }
 .sc-intro .sc-more::after { content: ''; display: block; width: 14px; height: 14px; margin: 14px auto 0; border-right: 2.5px solid #4e5866; border-bottom: 2.5px solid #4e5866;
   transform: rotate(45deg); animation: sc-bob 1.6s ease-in-out infinite; }
 @keyframes sc-bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 7px; } }

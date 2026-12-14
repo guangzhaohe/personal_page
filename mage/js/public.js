@@ -3,8 +3,8 @@
    1. The film owns the page until its loader lifts: the result blocks below wait (their "load when near the
       viewport" observers are only armed afterwards), so the film's warm-up has the main thread to itself.
    2. Second floor: once the film has been scrolled past, it folds away and the page starts at the nav. Pulling down
-      at the very top (wheel or touch) drags the page down to reveal "Pull down to replay the intro"; a long enough
-      pull brings the film back at its first frame. The film's frame loop is paused while it is folded away
+      at the very top (wheel or touch) drags the page down to reveal "Pull down to replay the intro"; letting go past
+      the threshold brings the film back at its first frame. The film's frame loop is paused while it is folded away
       (window.FILM, added to the film's scroll.js by scripts/build_public.py).
    3. A #section in the URL: honoured once the loader is gone (the film folds away first). Blocks above the target
       grow while they load, so the target is held in place until the layout settles or the viewer scrolls.
@@ -43,14 +43,17 @@
   }
 
   // ------------------------------------------------------------------------------------------- second floor
+  // One gesture, like pull-to-refresh: at the very top of the page, pull down (trackpad, wheel or touch) and the page
+  // follows on a rubber band, revealing "Pull down to replay the intro"; past the threshold the label turns into
+  // "Release to replay the intro", and letting go there brings the film back. Letting go earlier springs back.
+  // Only a gesture that starts while the page is already resting at the top counts: scrolling up into the top (and
+  // its trackpad momentum) never turns into a pull. All drawing happens once per frame, on transforms only.
   const Floor = {
-    el: null, ground: null, peek: null, folded: false, pull: 0,
-    // two stages, like pull-to-refresh with a landing: the first pull opens a strip ("Pull down again to replay the
-    // intro") and never replays anything; a second, separate pull from that strip arms "Release to replay the intro"
-    stage: 0,          // 0 closed, 1 strip open
-    LEDGE: 58,         // strip height (px)
-    TH: 132,           // second pull: past this offset, letting go replays
-    OPEN: 14,          // first pull: past this offset, letting go opens the strip (kept easy: the strip itself replays nothing)
+    el: null, ground: null, peek: null, label: null, folded: false, busy: false,
+    raw: 0, shown: -1, raf: 0, spring: 0,
+    MAX: 150,          // rubber band: the page can be pulled at most this far (px)
+    K: 210,            // rubber band softness (px of input for most of the travel)
+    TH: 104,           // past this offset, letting go replays the intro
     init() {
       this.el = document.getElementById('floor');
       this.ground = document.getElementById('ground');
@@ -59,113 +62,119 @@
       if (!this.el || !this.ground) return;
       // fold once the film is entirely above the viewport and the page is at rest
       let t = 0;
-      const check = () => { if (!this.folded && window.FILM && scrollY >= this.el.offsetTop + this.el.offsetHeight - 1) this.fold(); };
+      const check = () => { if (!this.folded && !this.busy && window.FILM && scrollY >= this.el.offsetTop + this.el.offsetHeight - 1) this.fold(); };
       addEventListener('scroll', () => { clearTimeout(t); t = setTimeout(check, 140); }, { passive: true });
       if ('onscrollend' in window) addEventListener('scrollend', check);
-      if (this.peek) this.peek.addEventListener('click', () => { if (this.stage === 1) this.unfold(); });
-      this.pullInput();
+      if (this.peek) this.peek.addEventListener('click', () => { if (this.off() > 8) this.unfold(); });
+      this.input();
     },
     fold() {
       if (this.folded || !this.el) return;
-      const H = this.el.offsetHeight;
+      // read the position before hiding: hiding shrinks the page and the browser clamps scrollY at once
+      const H = this.el.offsetHeight, y = scrollY;
       this.folded = true;
       if (window.FILM) window.FILM.paused = true;
       this.el.hidden = true;
-      instant(Math.max(0, scrollY - H));
+      instant(Math.max(0, y - H));
       html.classList.add('floor-folded');
     },
     unfold() {
-      if (!this.folded) return;
-      clearTimeout(this.autoClose);
-      html.classList.add('floor-going');
+      if (!this.folded || this.busy) return;
+      this.busy = true;
+      cancelAnimationFrame(this.spring);
+      html.classList.add('floor-going');           // the page slides on down and fades (CSS)
+      this.ground.style.transform = `translateY(${(this.off() + 60).toFixed(1)}px)`;
       setTimeout(() => {
-        this.folded = false; this.stage = 0;
+        this.folded = false;
+        this.el.style.opacity = '0';
         this.el.hidden = false;
-        html.classList.remove('floor-folded');
+        html.classList.remove('floor-folded', 'floor-going');
+        this.raw = 0; this.shown = -1; this.paint();
         if (window.FILM) window.FILM.layout();
         instant(0);
         if (window.FILM) { window.FILM.sync(); window.FILM.paused = false; }
-        this.setPull(0);
-        requestAnimationFrame(() => html.classList.remove('floor-going'));
-      }, 320);
+        requestAnimationFrame(() => requestAnimationFrame(() => {
+          this.el.style.transition = 'opacity .5s ease';
+          this.el.style.opacity = '1';
+          setTimeout(() => { this.el.style.transition = ''; this.el.style.opacity = ''; this.busy = false; }, 520);
+        }));
+      }, 380);
     },
-    // rubber band: offset = 170 (1 - e^(-raw/230)); raw is the accumulated pull distance
-    off(raw) { return raw <= 0 ? 0 : 170 * (1 - Math.exp(-raw / 230)); },
-    raw(off) { return -230 * Math.log(1 - off / 170); },
-    setPull(raw) {
-      this.pull = Math.max(0, raw);
-      const off = this.off(this.pull);
-      this.ground.style.transform = off ? `translateY(${off.toFixed(1)}px)` : '';
-      if (this.peek) {
-        this.peek.style.setProperty('--pull', off.toFixed(1) + 'px');
-        this.peek.style.setProperty('--pf', Math.min(1, off / 40).toFixed(3));
-        const ready = this.stage === 1 && off >= this.TH;
+    off(raw = this.raw) { return raw <= 0 ? 0 : this.MAX * (1 - Math.exp(-raw / this.K)); },
+    // set the pull (input px); drawn on the next frame
+    set(raw) {
+      this.raw = Math.max(0, raw);
+      if (!this.raf) this.raf = requestAnimationFrame(() => { this.raf = 0; this.paint(); });
+    },
+    paint() {
+      const off = this.off();
+      if (Math.abs(off - this.shown) < 0.05) return;
+      this.shown = off;
+      this.ground.style.transform = off > 0.05 ? `translateY(${off.toFixed(1)}px)` : '';
+      html.classList.toggle('floor-pulling', off > 0.05);
+      if (!this.peek) return;
+      this.peek.style.setProperty('--pull', off.toFixed(1) + 'px');
+      this.peek.style.setProperty('--pf', Math.min(1, off / 46).toFixed(3));
+      const ready = off >= this.TH;
+      if (ready !== this.ready) {
+        this.ready = ready;
         this.peek.classList.toggle('ready', ready);
-        this.peek.classList.toggle('open', this.stage === 1);
-        if (this.label) this.label.textContent = ready ? 'Release to replay the intro' : 'Pull down again to replay the intro';
+        if (this.label) this.label.textContent = ready ? 'Release to replay the intro' : 'Pull down to replay the intro';
       }
     },
-    spring(raw) {
-      this.ground.classList.add('springing');
-      this.setPull(raw);
-      clearTimeout(this.springT);
-      this.springT = setTimeout(() => this.ground.classList.remove('springing'), 400);
+    // spring back to rest (frame by frame, so a new pull can take over at any moment)
+    back() {
+      cancelAnimationFrame(this.spring);
+      let prev = performance.now();
+      const step = (now) => {
+        const dt = Math.min(0.05, (now - prev) / 1000); prev = now;
+        this.raw *= Math.exp(-dt * 14);
+        if (this.raw < 0.5) this.raw = 0;
+        this.paint();
+        if (this.raw > 0) this.spring = requestAnimationFrame(step);
+      };
+      this.spring = requestAnimationFrame(step);
     },
-    close() { this.stage = 0; clearTimeout(this.autoClose); this.spring(0); },
-    openLedge() {
-      if (this.stage !== 1) this.openedAt = performance.now();
-      this.stage = 1;
-      this.spring(this.raw(this.LEDGE));
-      clearTimeout(this.autoClose);
-      this.autoClose = setTimeout(() => { if (this.stage === 1 && this.off(this.pull) <= this.LEDGE + 1) this.close(); }, 8000);
-    },
-    release() {
-      const off = this.off(this.pull);
-      if (this.stage === 0) { if (off >= this.OPEN) this.openLedge(); else this.close(); return; }
-      if (off >= this.TH) this.unfold(); else this.openLedge();
-    },
-    begin() { this.ground.classList.remove('springing'); clearTimeout(this.autoClose); },
-    pullInput() {
-      // a first pull may only start once the page has rested at the top for a moment, and only as a new gesture
-      // (after a break in wheel events): scrolling up into the top never turns into a pull. There is no "fingers
-      // lifted" event for wheels and trackpads, so a short stillness counts as letting go.
-      // The first pull is made easy (it only opens the strip, which closes itself): a short rest at the top is enough,
-      // and if the viewer just keeps pushing up at the top without a pause, enough of that push counts as a pull too.
-      let lastWheel = 0, armed = false, idle = 0, push = 0, atTopSince = scrollY <= 0 ? performance.now() : Infinity;
+    release() { if (this.off() >= this.TH) this.unfold(); else this.back(); },
+    input() {
+      let atTopSince = scrollY <= 0 ? 0 : Infinity;
       addEventListener('scroll', () => { if (scrollY > 0) atTopSince = Infinity; else if (atTopSince === Infinity) atTopSince = performance.now(); }, { passive: true });
+      const restingAtTop = (now) => scrollY <= 0 && now - atTopSince > 220;
+      // wheel and trackpad: a gesture is a run of wheel events less than GAP ms apart. There is no "fingers lifted"
+      // event for wheels, so the end of the run (momentum included) counts as letting go.
+      const GAP = 160;
+      let last = 0, pulling = false, idle = 0;
       addEventListener('wheel', (e) => {
-        if (!this.folded) return;
-        // a new gesture: after a short break for the first pull, a clear one (and a strip open for a moment) for the second,
-        // so one long push with a hiccup never runs both stages
-        const now = performance.now(), fresh = now - lastWheel > (this.stage === 1 ? 450 : 220) && (this.stage === 0 || now - this.openedAt > 400);
-        lastWheel = now;
+        if (!this.folded || this.busy || e.ctrlKey) return;
+        const now = performance.now(), fresh = now - last > GAP;
+        last = now;
         const dy = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1);
-        const ledge = this.raw(this.LEDGE);
-        if (this.stage === 1 && this.pull <= ledge + 0.5 && dy > 0) { this.close(); return; }   // scrolling down closes the strip
-        if (fresh && dy < 0) armed = scrollY <= 0 && (this.stage === 1 || now - atTopSince > 200);
-        if (!armed && this.stage === 0 && dy < 0 && scrollY <= 0 && now - atTopSince > 120) { push -= dy; if (push > 260) { armed = true; push = 0; } }
-        if (dy > 0 || scrollY > 0) push = 0;
-        if (!armed) return;
-        if (dy < 0) { e.preventDefault(); this.begin(); this.setPull(this.pull - dy); }
-        else if (this.pull > 0) { e.preventDefault(); this.setPull(Math.max(this.stage === 1 ? ledge : 0, this.pull - dy * 1.2)); }
-        else return;
+        if (fresh) pulling = dy < 0 && restingAtTop(now);
+        if (!pulling) return;
+        if (dy > 0 && this.raw <= 0) { pulling = false; return; }      // turned into a normal scroll down
+        e.preventDefault();
+        cancelAnimationFrame(this.spring);
+        // pulling down follows the rubber band; pushing back up retracts a little faster
+        this.set(this.raw - (dy < 0 ? dy : dy * 1.4));
         clearTimeout(idle);
-        idle = setTimeout(() => { armed = false; this.release(); }, 320);
+        idle = setTimeout(() => { pulling = false; this.release(); }, GAP);
       }, { passive: false });
       // touch: drag down at the top; touchend is a real release
-      let y0 = null, p0 = 0;
+      let y0 = null, r0 = 0;
       addEventListener('touchstart', (e) => {
-        y0 = (this.folded && scrollY <= 0 && e.touches.length === 1) ? e.touches[0].clientY : null;
-        p0 = this.pull;
+        y0 = (this.folded && !this.busy && e.touches.length === 1 && restingAtTop(performance.now())) ? e.touches[0].clientY : null;
+        r0 = this.raw;
+        if (y0 != null) cancelAnimationFrame(this.spring);
       }, { passive: true });
       addEventListener('touchmove', (e) => {
         if (y0 == null) return;
-        const dy = e.touches[0].clientY - y0;
-        if (dy > 0 && scrollY <= 0) { e.preventDefault(); this.begin(); this.setPull(p0 + dy); }
-        else if (this.stage === 1) { y0 = null; this.close(); }
-        else if (this.pull) this.setPull(0);
+        const d = e.touches[0].clientY - y0;
+        if (d > 0 || this.raw > 0) { e.preventDefault(); this.set(r0 + d); }
+        else y0 = null;
       }, { passive: false });
-      addEventListener('touchend', () => { if (y0 != null && this.pull) this.release(); y0 = null; }, { passive: true });
+      const end = () => { if (y0 != null && this.raw > 0) this.release(); y0 = null; };
+      addEventListener('touchend', end, { passive: true });
+      addEventListener('touchcancel', end, { passive: true });
     },
   };
 

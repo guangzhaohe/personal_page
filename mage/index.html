@@ -6,12 +6,12 @@
   <title>MAGE: Metric Agentic Geometry Estimation using Accidental Rulers</title>
   <meta name="description" content="MAGE: an agent that measures accidental rulers to label metric depth, and a monocular metric depth model trained on its labels.">
   <link rel="preload" href="assets/fonts/Jost-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/style.css?v=20261211200017">
-  <link rel="stylesheet" href="css/story.css?v=20261211200017">
-  <link rel="stylesheet" href="css/scroll.css?v=20261211200017">
-  <link rel="stylesheet" href="css/public.css?v=20261211200017">
+  <link rel="stylesheet" href="css/style.css?v=20261214051226">
+  <link rel="stylesheet" href="css/story.css?v=20261214051226">
+  <link rel="stylesheet" href="css/scroll.css?v=20261214051226">
+  <link rel="stylesheet" href="css/public.css?v=20261214051226">
   <script>
-    window.MAGE_V = "20261211200017";
+    window.MAGE_V = "20261214051226";
     window.MAGE_NO_SCROLL = window.innerWidth < 1024 || window.innerHeight < 520 ||
       (window.matchMedia && window.matchMedia('(hover: none) and (pointer: coarse)').matches);
     if (window.MAGE_NO_SCROLL) {
@@ -79,6 +79,7 @@
     <a href="#agent">Agent</a>
     <a href="#mage">MAGE</a>
     <a href="#applications">Applications</a>
+    <a href="#citation">Cite</a>
   </div>
 </nav>
 
@@ -112,28 +113,33 @@
 
   <section id="overview" class="wide">
     <div class="story-intro">
-      <h2>Why metric depth needs world knowledge</h2>
+      <h2>Metric depth needs world knowledge</h2>
     </div>
-    <div class="intro-grid">
-      <div class="intro-card">
-        <span class="intro-tag c-blue">Relative depth</span>
-        <h3>Geometry recovers scene shape</h3>
+    <div class="intro-rows">
+      <div class="intro-row c-blue">
+        <div class="intro-text">
+          <h3>Relative geometry can be recovered from imagery alone</h3>
+          <p class="intro-p">Perspective geometry already enables strong relative 3D reconstruction up to an unknown global scale.</p>
+        </div>
         <blockquote class="intro-quote">
           <p>&ldquo;parallel lines and vanishing points to determine the affine structure of the scene&rdquo;</p>
           <cite>Hartley and Zisserman, Multiple View Geometry in Computer Vision (2004)</cite>
         </blockquote>
-        <p class="intro-p">Perspective geometry already enables strong relative 3D reconstruction up to an unknown global scale.</p>
       </div>
-      <div class="intro-card">
-        <span class="intro-tag c-purple">Metric depth</span>
-        <h3>Absolute scale requires world knowledge</h3>
-        <div class="intro-quote is-purple">
-          <p>Uniformly scaling a scene and its camera distance produces the exact same image, leaving physical size unobservable from image geometry alone.</p>
+      <div class="intro-row c-purple">
+        <div class="intro-text">
+          <h3>Metric geometry requires world knowledge</h3>
+          <p class="intro-p">Scaling a scene about the camera leaves its image unchanged, so the image itself carries no scale. Metric depth has to come from prior knowledge of how large real objects are.</p>
         </div>
-        <p class="intro-p">Recovering true metric depth therefore depends on distilled world knowledge of real physical object sizes.</p>
+        <div class="amb" data-amb></div>
+      </div>
+      <div class="intro-row c-pink">
+        <div class="intro-text">
+          <h3>Accidental rulers supply that knowledge</h3>
+          <p class="intro-p">We pair strong relative depth with an agent that retrieves real-world object sizes online. It spots everyday <b>accidental rulers</b> (anchor objects such as switches, cans, signs, or doors) in each frame and compares their real sizes against their relative 3D spans to ground the scene's metric scale.</p>
+        </div>
       </div>
     </div>
-    <p class="story-lead intro-bridge">We bridge this gap by pairing strong relative depth with an agent that retrieves real-world object sizes online, spotting everyday <b>accidental rulers</b> (anchor objects such as switches, cans, signs, or doors) in each frame and comparing their real sizes against their relative 3D spans to ground the scene's metric scale.</p>
   </section>
 
   <section id="agent" class="wide">
@@ -267,19 +273,20 @@
 <footer></footer>
 </div>
 
-<script src="js/vendor/three.min.js?v=20261211200017"></script>
-<script src="js/data.js?v=20261211200017"></script>
-<script src="js/public.js?v=20261211200017"></script>
-<script src="js/glass.js?v=20261211200017"></script>
-<script src="js/ui.js?v=20261211200017"></script>
-<script src="js/story.js?v=20261211200017"></script>
-<script src="js/scroll.js?v=20261211200017"></script>
-<script src="js/pc3d.js?v=20261211200017"></script>
-<script src="js/scaleplot.js?v=20261211200017"></script>
-<script src="js/library.js?v=20261211200017"></script>
-<script src="js/results.js?v=20261211200017"></script>
-<script src="js/compose.js?v=20261211200017"></script>
-<script src="js/robot.js?v=20261211200017"></script>
-<script src="js/quiz.js?v=20261211200017"></script>
+<script src="js/vendor/three.min.js?v=20261214051226"></script>
+<script src="js/data.js?v=20261214051226"></script>
+<script src="js/public.js?v=20261214051226"></script>
+<script src="js/glass.js?v=20261214051226"></script>
+<script src="js/ui.js?v=20261214051226"></script>
+<script src="js/story.js?v=20261214051226"></script>
+<script src="js/scroll.js?v=20261214051226"></script>
+<script src="js/pc3d.js?v=20261214051226"></script>
+<script src="js/scaleplot.js?v=20261214051226"></script>
+<script src="js/library.js?v=20261214051226"></script>
+<script src="js/results.js?v=20261214051226"></script>
+<script src="js/ambiguity.js?v=20261214051226"></script>
+<script src="js/compose.js?v=20261214051226"></script>
+<script src="js/robot.js?v=20261214051226"></script>
+<script src="js/quiz.js?v=20261214051226"></script>
 </body>
 </html>

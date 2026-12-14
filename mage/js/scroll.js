@@ -136,7 +136,87 @@
     track.style.height = (introPx + totalPx + vh) + 'px';
     story.fit();
     wall.style.objectFit = story.cover ? 'cover' : 'contain';   // the video crops exactly like the live stage
+    ambLayout();
   }
+
+  // ---- blurred edge extension. A window taller (or much wider) than the stage letterboxes it; instead of flat bars,
+  // the stage's own edges are mirrored outward and blurred, so the picture fades naturally into the margins. A small
+  // copy of what the stage shows (photo, 3D canvas, or the wall video) is composed each drawn frame at 1/10 size,
+  // mirrored into the bars and blurred; the stage's edges are feathered into it (html.sc-letterbox, scroll.css).
+  const amb = document.createElement('canvas'), ambSrc = document.createElement('canvas'), ambV = document.createElement('canvas');
+  amb.className = 'sc-amb'; amb.setAttribute('aria-hidden', 'true');
+  track.querySelector('.sc-sticky').insertBefore(amb, root);
+  const ac = amb.getContext('2d'), sc2 = ambSrc.getContext('2d'), vc = ambV.getContext('2d');
+  const AM = 6;             // margin (canvas px) of mirrored picture around the window, so the blur has no empty edge
+  const AK = 0.1, canFilter = typeof ac.filter === 'string' && (() => { ac.filter = 'blur(2px)'; const ok = ac.filter === 'blur(2px)'; ac.filter = 'none'; return ok; })();
+  if (!canFilter) amb.classList.add('css-blur');
+  let box = null;           // the stage on screen when letterboxed: {x, y, w, h}
+  function ambLayout() {
+    const vw = root.clientWidth || innerWidth, vh2 = root.clientHeight || innerHeight, k = story.k || 1;
+    const w = story.W * k, h = story.H * k, x = (vw - w) / 2, y = (vh2 - h) / 2;
+    box = (y > 1 || x > 1) ? { x, y, w, h } : null;
+    html.classList.toggle('sc-letterbox', !!box);
+    html.classList.toggle('sc-lb-y', !!box && y > 1);
+    html.classList.toggle('sc-lb-x', !!box && x > 1);
+    if (box) {
+      ambV.width = Math.max(2, Math.ceil(vw * AK)); ambV.height = Math.max(2, Math.ceil(vh2 * AK));
+      amb.width = ambV.width + 2 * AM; amb.height = ambV.height + 2 * AM;
+      const sx = vw / (ambV.width / AK), sy = vh2 / (ambV.height / AK);
+      Object.assign(amb.style, { left: (-AM / AK * sx) + 'px', top: (-AM / AK * sy) + 'px', width: (amb.width / AK * sx) + 'px', height: (amb.height / AK * sy) + 'px' });
+      ambSrc.width = Math.max(2, Math.round(w * AK)); ambSrc.height = Math.max(2, Math.round(h * AK));
+      Object.assign(wall.style, { left: x + 'px', top: y + 'px', width: w + 'px', height: h + 'px' });
+    } else Object.assign(wall.style, { left: '', top: '', width: '', height: '' });
+  }
+  const m2d = (el) => { const s = el.style.transform; try { return s && s !== 'none' ? new DOMMatrix(s) : new DOMMatrix(); } catch (e) { return new DOMMatrix(); } };
+  function ambDraw(inWall) {
+    if (!box) return;
+    const sw = ambSrc.width, sh = ambSrc.height, fx = sw / story.W, fy = sh / story.H;     // stage px -> source px
+    sc2.setTransform(1, 0, 0, 1, 0, 0);
+    sc2.globalAlpha = 1; sc2.fillStyle = '#f6f7f9'; sc2.fillRect(0, 0, sw, sh);
+    try {
+      if (inWall) { if (wall.readyState >= 2) sc2.drawImage(wall, 0, 0, sw, sh); }
+      else {
+        sc2.drawImage(story.canvas, 0, 0, sw, sh);
+        const ph = story.photo, op = (+ph.style.opacity || 0) * (+(story.view2d.style.opacity || 1));
+        if (op > 0.01 && ph.complete && ph.naturalWidth) {
+          const m = m2d(story.view2d), r = story.rect;
+          const clip = /inset\(0 0 0 ([\d.]+)%\)/.exec(ph.style.clipPath || '');
+          const c = clip ? +clip[1] / 100 : 0;
+          sc2.globalAlpha = op;
+          sc2.setTransform(m.a * fx, m.b * fy, m.c * fx, m.d * fy, m.e * fx, m.f * fy);
+          sc2.drawImage(ph, ph.naturalWidth * c, 0, ph.naturalWidth * (1 - c), ph.naturalHeight, r.x + r.w * c, r.y, r.w * (1 - c), r.h);
+          sc2.setTransform(1, 0, 0, 1, 0, 0); sc2.globalAlpha = 1;
+        }
+        const dim = +story.dim.style.opacity || 0;
+        if (dim > 0.01) { sc2.globalAlpha = dim; sc2.fillStyle = '#eef0f3'; sc2.fillRect(0, 0, sw, sh); sc2.globalAlpha = 1; }
+      }
+    } catch (e) { /* a frame that cannot be read yet: keep the last one */ return; }
+    // the window at 1/10 size: the stage, its edges mirrored into the bars
+    const W2 = ambV.width, H2 = ambV.height, bx = box.x * AK, by = box.y * AK, bw = box.w * AK, bh = box.h * AK;
+    vc.fillStyle = '#f6f7f9'; vc.fillRect(0, 0, W2, H2);
+    vc.drawImage(ambSrc, bx, by, bw, bh);
+    if (by > 0) {
+      const n = Math.min(sh, Math.ceil(by / bh * sh) + 1);
+      vc.save(); vc.translate(0, by); vc.scale(1, -1); vc.drawImage(ambSrc, 0, 0, sw, n, bx, 0, bw, by + 1); vc.restore();
+      vc.save(); vc.translate(0, by + bh); vc.scale(1, -1); vc.drawImage(ambSrc, 0, sh - n, sw, n, bx, -(H2 - by - bh) - 1, bw, H2 - by - bh + 1); vc.restore();
+    }
+    if (bx > 0) {
+      const n = Math.min(sw, Math.ceil(bx / bw * sw) + 1);
+      vc.save(); vc.translate(bx, 0); vc.scale(-1, 1); vc.drawImage(ambSrc, 0, 0, n, sh, 0, by, bx + 1, bh); vc.restore();
+      vc.save(); vc.translate(bx + bw, 0); vc.scale(-1, 1); vc.drawImage(ambSrc, sw - n, 0, n, sh, -(W2 - bx - bw) - 1, by, W2 - bx - bw + 1, bh); vc.restore();
+    }
+    // blurred, with the window mirrored into a margin all round so the blur sees picture, not emptiness, at the edges
+    ac.setTransform(1, 0, 0, 1, 0, 0);
+    ac.filter = canFilter ? 'blur(4px)' : 'none';
+    for (const ix of [-1, 0, 1]) for (const iy of [-1, 0, 1]) {
+      ac.setTransform(ix ? -1 : 1, 0, 0, iy ? -1 : 1, AM + (ix < 0 ? 0 : ix > 0 ? 2 * W2 : 0), AM + (iy < 0 ? 0 : iy > 0 ? 2 * H2 : 0));
+      ac.drawImage(ambV, 0, 0);
+    }
+    ac.setTransform(1, 0, 0, 1, 0, 0);
+    ac.filter = 'none';
+  }
+  wall.addEventListener('seeked', () => { if (tCur >= Tg) ambDraw(true); });
+  story.photo.addEventListener('load', () => { dirty = true; });
   layout();
   const tOf = (y) => Math.max(0, Math.min(Td, tOfPx(y - introPx)));
   let lastY = -1, tCur = tOf(scrollY), vel = 0, last = performance.now(), dirty = true, lastTarget = tCur, wallT = -1, wallPending = null;
@@ -261,6 +341,7 @@
       } else seekWall(Math.min(wall.duration || 0, tCur - Tg));
       wall.style.opacity = inWall ? 1 : 0;
       root.style.visibility = inWall ? 'hidden' : 'visible';
+      ambDraw(inWall);
       prog.style.transform = `scaleX(${(tCur / Td).toFixed(4)})`;
       const y = scrollY, f = Math.min(1, y / Math.max(1, introPx));
       intro.style.opacity = (1 - f).toFixed(3);
