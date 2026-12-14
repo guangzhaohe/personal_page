@@ -203,6 +203,18 @@
     v.addEventListener('seeking', () => show());
     v.addEventListener('seeked', () => hideLater(600));
     v.addEventListener('pause', () => { if (userPaused) show(); });
+    // sound: off until asked for; turning it on restarts the film so the voiceover is heard from its first line
+    const snd = v.parentNode.querySelector('.film-sound');
+    const syncSnd = () => { if (!snd) return; const on = !v.muted && v.volume > 0; snd.setAttribute('aria-pressed', String(on)); snd.textContent = on ? 'Sound off' : 'Sound on'; };
+    if (snd) snd.addEventListener('click', () => {
+      const on = v.muted || v.volume === 0;
+      v.muted = !on;
+      if (on) { if (!v.volume) v.volume = 1; v.currentTime = 0; userPaused = false; v.play().catch(() => {}); }
+      syncSnd();
+    });
+    v.addEventListener('volumechange', syncSnd);
+    const frame = v.parentNode;
+    new MutationObserver(() => frame.classList.toggle('controls-on', v.controls)).observe(v, { attributes: true, attributeFilter: ['controls'] });
     new IntersectionObserver((ents) => ents.forEach((e) => {
       if (e.isIntersecting && e.intersectionRatio >= 0.5) {
         if (!calm && !userPaused && v.paused) { v.preload = 'auto'; v.play().catch(() => {}); }
