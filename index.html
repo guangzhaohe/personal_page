@@ -45,6 +45,11 @@
       .logo-card img.deepmind-logo {
         transform: translateY(-2.5px);
       }
+      /* Publication teasers: unified 4:3 frame, video fades in on hover */
+      .thumb { position: relative; width: 100%; aspect-ratio: 4 / 3; background: #f3f3f3; }
+      .thumb img, .thumb video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+      .thumb video { opacity: 0; transition: opacity .25s ease-in-out; }
+      .thumb.playing video { opacity: 1; }
     </style>
 
   </head>
@@ -137,12 +142,11 @@
 
           <!--mage-->
           <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-            <tr>
+            <tr class="pub">
               <td style="padding:20px;width:25%;vertical-align:middle">
-                <div class="one" style="display:flex;align-items:center;">
-                  <div class="rounded" style="width:100%;">
-                    <img src="images/mage.jpg" width="100%" alt="MAGE: Metric Agentic Geometry Estimation using Accidental Rulers">
-                  </div>
+                <div class="thumb rounded">
+                  <img src="images/thumbs/mage.jpg" alt="MAGE teaser">
+                  <video src="images/thumbs/mage.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
                 </div>
               </td>
               <td style="padding:20px;width:75%;vertical-align:middle">
@@ -176,12 +180,11 @@
 
           <!--persistbench-->
           <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-            <tr>
+            <tr class="pub">
               <td style="padding:20px;width:25%;vertical-align:middle">
-                <div class="one" style="display:flex;align-items:center;">
-                  <div class="rounded" style="width:100%;">
-                    <img src="images/persistbench.png" width="100%" alt="PersistBench evaluation pipeline">
-                  </div>
+                <div class="thumb rounded">
+                  <img src="images/thumbs/persistbench.jpg" alt="PersistBench teaser">
+                  <video src="images/thumbs/persistbench.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
                 </div>
               </td>
               <td style="padding:20px;width:75%;vertical-align:middle">
@@ -207,31 +210,12 @@
 
           <!--dynolat-->
           <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-            <tr onmouseout=" dynolat_stop()" onmouseover="dynolat_start()">
+            <tr class="pub">
               <td style="padding:20px;width:25%;vertical-align:middle">
-                <div class="one">
-                  <div class="two" id='dynolat_image'>
-                    <div class="rounded">
-                      <video playsinline width=100% muted autoplay loop>
-                        <source src="images/dynolat.png">our browser does not support the video tag.
-                      </video>
-                    </div>
-                  </div>
-
-                  <div class="rounded">
-                    <img src='images/dynolat.png' width=100%>
-                  </div>
+                <div class="thumb rounded">
+                  <img src="images/thumbs/dynolat.jpg" alt="DynOLAT teaser">
+                  <video src="images/thumbs/dynolat.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
                 </div>
-                <script type="text/javascript">
-                  function dynolat_start() {
-                    document.getElementById('dynolat_image').style.opacity = "1";
-                  }
-
-                  function dynolat_stop() {
-                    document.getElementById('dynolat_image').style.opacity = "0";
-                  }
-                  dynolat_stop()
-                </script>
               </td>
               <td style="padding:20px;width:75%;vertical-align:middle">
                 <span class="papertitle">DynOLAT: OLAT Video Prediction for Controllable Dynamic Full-Body Relighting</span>
@@ -250,10 +234,12 @@
                 <br>
                 <em>SIGGRAPH Asia 2026</em>
                 <br>
-                <!-- <a href="https://arxiv.org/abs/2606.02580">arXiv</a> -->
+                <a href="https://zju3dv.github.io/DynOLAT/">project page</a>
+                /
+                <a href="https://arxiv.org/abs/2611.11210">arXiv</a>
                 <p></p>
                 <p>
-                  An agentic framework that reconstructs a 3D scene from a single image by progressively refining scene factors including geometry, materials, composition, and lighting directly in executable Blender code space.
+                  Given a video of a person, DynOLAT predicts the same performance lit from individual light directions, then combines these predictions to relight the person under new lighting.
                 </p>
               </td>
             </tr>
@@ -261,31 +247,12 @@
 
           <!--seig-->
           <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-            <tr onmouseout=" seig_stop()" onmouseover="seig_start()">
+            <tr class="pub">
               <td style="padding:20px;width:25%;vertical-align:middle">
-                <div class="one">
-                  <div class="two" id='seig_image'>
-                    <div class="rounded">
-                      <video playsinline width=100% muted autoplay loop>
-                        <source src="images/seig.png">our browser does not support the video tag.
-                      </video>
-                    </div>
-                  </div>
-
-                  <div class="rounded">
-                    <img src='images/seig.png' width=100%>
-                  </div>
+                <div class="thumb rounded">
+                  <img src="images/thumbs/seig.jpg" alt="Thinking in Blender teaser">
+                  <video src="images/thumbs/seig.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
                 </div>
-                <script type="text/javascript">
-                  function seig_start() {
-                    document.getElementById('seig_image').style.opacity = "1";
-                  }
-
-                  function seig_stop() {
-                    document.getElementById('seig_image').style.opacity = "0";
-                  }
-                  seig_stop()
-                </script>
               </td>
               <td style="padding:20px;width:75%;vertical-align:middle">
                 <span class="papertitle">Thinking in Blender: Staged Executable Inverse Graphics with Vision-Language Models</span>
@@ -309,31 +276,12 @@
 
           <!--neurok-->
           <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-            <tr onmouseout=" neurok_stop()" onmouseover="neurok_start()">
+            <tr class="pub">
               <td style="padding:20px;width:25%;vertical-align:middle">
-                <div class="one">
-                  <div class="two" id='neurok_image'>
-                    <div class="rounded">
-                      <video playsinline width=100% muted autoplay loop>
-                        <source src="images/neurok.png">our browser does not support the video tag.
-                      </video>
-                    </div>
-                  </div>
-
-                  <div class="rounded">
-                    <img src='images/neurok.png' width=100%>
-                  </div>
+                <div class="thumb rounded">
+                  <img src="images/thumbs/neurok.jpg" alt="NeuROK teaser">
+                  <video src="images/thumbs/neurok.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
                 </div>
-                <script type="text/javascript">
-                  function neurok_start() {
-                    document.getElementById('neurok_image').style.opacity = "1";
-                  }
-
-                  function neurok_stop() {
-                    document.getElementById('neurok_image').style.opacity = "0";
-                  }
-                  fourk4d_stop()
-                </script>
               </td>
               <td style="padding:20px;width:75%;vertical-align:middle">
                 <span class="papertitle">NeuROK: Generative 4D Neural Object Kinematics</span>
@@ -361,31 +309,12 @@
 
           <!--supergraph-->
           <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-            <tr onmouseout=" supergraph_stop()" onmouseover="supergraph_start()">
+            <tr class="pub">
               <td style="padding:20px;width:25%;vertical-align:middle">
-                <div class="one">
-                  <div class="two" id='supergraph_image'>
-                    <div class="rounded">
-                      <video playsinline width=100% muted autoplay loop>
-                        <source src="images/SuperGraph.png">our browser does not support the video tag.
-                      </video>
-                    </div>
-                  </div>
-
-                  <div class="rounded">
-                    <img src='images/SuperGraph.png' width=100%>
-                  </div>
+                <div class="thumb rounded">
+                  <img src="images/thumbs/ernet.jpg" alt="ERNet teaser">
+                  <video src="images/thumbs/ernet.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
                 </div>
-                <script type="text/javascript">
-                  function fourk4d_start() {
-                    document.getElementById('supergraph_image').style.opacity = "1";
-                  }
-
-                  function fourk4d_stop() {
-                    document.getElementById('supergraph_image').style.opacity = "0";
-                  }
-                  fourk4d_stop()
-                </script>
               </td>
               <td style="padding:20px;width:75%;vertical-align:middle">
                 <!-- <a href="https://zju3dv.github.io/4k4d/">
@@ -419,31 +348,12 @@
 
           <!--canor-->
           <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-            <tr onmouseout=" canor_stop()" onmouseover="canor_start()">
+            <tr class="pub">
               <td style="padding:20px;width:25%;vertical-align:middle">
-                <div class="one">
-                  <div class="two" id='canor_image'>
-                    <div class="rounded">
-                      <video playsinline width=100% muted autoplay loop>
-                        <source src="images/canor.png">our browser does not support the video tag.
-                      </video>
-                    </div>
-                  </div>
-
-                  <div class="rounded">
-                    <img src='images/canor.png' width=100%>
-                  </div>
+                <div class="thumb rounded">
+                  <img src="images/thumbs/canor.jpg" alt="CANOR teaser">
+                  <video src="images/thumbs/canor.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
                 </div>
-                <script type="text/javascript">
-                  function canor_start() {
-                    document.getElementById('canor_image').style.opacity = "1";
-                  }
-
-                  function canor_stop() {
-                    document.getElementById('canor_image').style.opacity = "0";
-                  }
-                  canor_stop()
-                </script>
               </td>
               <td style="padding:20px;width:75%;vertical-align:middle">
                 <span class="papertitle">Category-Agnostic Neural Object Rigging</span>
@@ -469,31 +379,12 @@
 
           <!--4k4d-->
           <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-            <tr onmouseout=" fourk4d_stop()" onmouseover="fourk4d_start()">
+            <tr class="pub">
               <td style="padding:20px;width:25%;vertical-align:middle">
-                <div class="one">
-                  <div class="two" id='fourk4d_image'>
-                    <div class="rounded">
-                      <video playsinline width=100% muted autoplay loop>
-                        <source src="images/4K4D.mov" type="video/mp4">our browser does not support the video tag.
-                      </video>
-                    </div>
-                  </div>
-
-                  <div class="rounded">
-                    <img src='images/4K4D.png' width=100%>
-                  </div>
+                <div class="thumb rounded">
+                  <img src="images/thumbs/4k4d.jpg" alt="4K4D teaser">
+                  <video src="images/thumbs/4k4d.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
                 </div>
-                <script type="text/javascript">
-                  function fourk4d_start() {
-                    document.getElementById('fourk4d_image').style.opacity = "1";
-                  }
-
-                  function fourk4d_stop() {
-                    document.getElementById('fourk4d_image').style.opacity = "0";
-                  }
-                  fourk4d_stop()
-                </script>
               </td>
               <td style="padding:20px;width:75%;vertical-align:middle">
                 <!-- <b> -->
@@ -524,30 +415,12 @@
 
           <!--easyvolcap-->
           <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-            <tr onmouseout=" evc_stop()" onmouseover="evc_start()">
+            <tr class="pub">
               <td style="padding:20px;width:25%;vertical-align:middle">
-                <div class="one">
-                  <div class="two" id='evc_image'>
-                    <div class="rounded">
-                      <video playsinline width=100% muted autoplay loop>
-                        <source src="images/EasyVolcap.mov" type="video/mp4">our browser does not support the video tag.
-                      </video>
-                    </div>
-                  </div>
-                  <div class="rounded">
-                    <img src='images/EasyVolcap.png' width=100%>
-                  </div>
+                <div class="thumb rounded">
+                  <img src="images/thumbs/easyvolcap.jpg" alt="EasyVolcap teaser">
+                  <video src="images/thumbs/easyvolcap.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
                 </div>
-                <script type="text/javascript">
-                  function evc_start() {
-                    document.getElementById('evc_image').style.opacity = "1";
-                  }
-
-                  function evc_stop() {
-                    document.getElementById('evc_image').style.opacity = "0";
-                  }
-                  evc_stop()
-                </script>
               </td>
               <td style="padding:20px;width:75%;vertical-align:middle">
                 <!-- <a href="https://github.com/zju3dv/EasyVolcap"> -->
@@ -613,6 +486,19 @@
       </tr>
     </table>
 
+    <script>
+      document.querySelectorAll('tr.pub').forEach(function (row) {
+        var box = row.querySelector('.thumb'), v = box && box.querySelector('video');
+        if (!v) return;
+        row.addEventListener('mouseenter', function () {
+          v.play().then(function () { box.classList.add('playing'); }).catch(function () {});
+        });
+        row.addEventListener('mouseleave', function () {
+          box.classList.remove('playing');
+          setTimeout(function () { if (!box.classList.contains('playing')) { v.pause(); v.currentTime = 0; } }, 250);
+        });
+      });
+    </script>
     <!-- Default Statcounter code for my page http://www.guangzhaohe.com -->
     <script type="text/javascript">
       var sc_project=13133886; 
