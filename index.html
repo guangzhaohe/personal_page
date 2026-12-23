@@ -46,7 +46,9 @@
         transform: translateY(-2.5px);
       }
       /* Publication teasers: unified 4:3 frame, video fades in on hover */
-      .thumb { position: relative; width: 100%; aspect-ratio: 4 / 3; background: #f3f3f3; }
+      td.thumb-cell { width: 36%; padding: 12px 14px 12px 20px; vertical-align: middle; }
+      td.text-cell { width: 64%; padding: 12px 20px 12px 6px; vertical-align: middle; }
+      .thumb { position: relative; width: 100%; aspect-ratio: 4 / 3; background: #fff; }
       .thumb img, .thumb video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
       .thumb video { opacity: 0; transition: opacity .25s ease-in-out; }
       .thumb.playing video { opacity: 1; }
@@ -143,13 +145,13 @@
           <!--mage-->
           <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
             <tr class="pub">
-              <td style="padding:20px;width:25%;vertical-align:middle">
-                <div class="thumb rounded">
+              <td class="thumb-cell">
+                <div class="thumb">
                   <img src="images/thumbs/mage.jpg" alt="MAGE teaser">
                   <video src="images/thumbs/mage.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
                 </div>
               </td>
-              <td style="padding:20px;width:75%;vertical-align:middle">
+              <td class="text-cell">
                 <span class="papertitle">MAGE: Metric Agentic Geometry Estimation using Accidental Rulers</span>
 
                 <br>
@@ -181,13 +183,13 @@
           <!--persistbench-->
           <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
             <tr class="pub">
-              <td style="padding:20px;width:25%;vertical-align:middle">
-                <div class="thumb rounded">
+              <td class="thumb-cell">
+                <div class="thumb">
                   <img src="images/thumbs/persistbench.jpg" alt="PersistBench teaser">
                   <video src="images/thumbs/persistbench.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
                 </div>
               </td>
-              <td style="padding:20px;width:75%;vertical-align:middle">
+              <td class="text-cell">
                 <span class="papertitle">Can 4D Foundation Models Remember?</span>
 
                 <br>
@@ -211,13 +213,13 @@
           <!--dynolat-->
           <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
             <tr class="pub">
-              <td style="padding:20px;width:25%;vertical-align:middle">
-                <div class="thumb rounded">
+              <td class="thumb-cell">
+                <div class="thumb">
                   <img src="images/thumbs/dynolat.jpg" alt="DynOLAT teaser">
                   <video src="images/thumbs/dynolat.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
                 </div>
               </td>
-              <td style="padding:20px;width:75%;vertical-align:middle">
+              <td class="text-cell">
                 <span class="papertitle">DynOLAT: OLAT Video Prediction for Controllable Dynamic Full-Body Relighting</span>
 
                 <br>
@@ -248,13 +250,13 @@
           <!--seig-->
           <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
             <tr class="pub">
-              <td style="padding:20px;width:25%;vertical-align:middle">
-                <div class="thumb rounded">
+              <td class="thumb-cell">
+                <div class="thumb">
                   <img src="images/thumbs/seig.jpg" alt="Thinking in Blender teaser">
                   <video src="images/thumbs/seig.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
                 </div>
               </td>
-              <td style="padding:20px;width:75%;vertical-align:middle">
+              <td class="text-cell">
                 <span class="papertitle">Thinking in Blender: Staged Executable Inverse Graphics with Vision-Language Models</span>
 
                 <br>
@@ -277,13 +279,13 @@
           <!--neurok-->
           <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
             <tr class="pub">
-              <td style="padding:20px;width:25%;vertical-align:middle">
-                <div class="thumb rounded">
+              <td class="thumb-cell">
+                <div class="thumb">
                   <img src="images/thumbs/neurok.jpg" alt="NeuROK teaser">
                   <video src="images/thumbs/neurok.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
                 </div>
               </td>
-              <td style="padding:20px;width:75%;vertical-align:middle">
+              <td class="text-cell">
                 <span class="papertitle">NeuROK: Generative 4D Neural Object Kinematics</span>
 
                 <br>
@@ -310,13 +312,13 @@
           <!--supergraph-->
           <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
             <tr class="pub">
-              <td style="padding:20px;width:25%;vertical-align:middle">
-                <div class="thumb rounded">
+              <td class="thumb-cell">
+                <div class="thumb">
                   <img src="images/thumbs/ernet.jpg" alt="ERNet teaser">
                   <video src="images/thumbs/ernet.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
                 </div>
               </td>
-              <td style="padding:20px;width:75%;vertical-align:middle">
+              <td class="text-cell">
                 <!-- <a href="https://zju3dv.github.io/4k4d/">
                   <span class="papertitle">SuperGraph: Generalizable Deformation Graph Estimation for Sequential Non-rigid Registration</span>
                 </a> -->
@@ -349,13 +351,13 @@
           <!--canor-->
           <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
             <tr class="pub">
-              <td style="padding:20px;width:25%;vertical-align:middle">
-                <div class="thumb rounded">
+              <td class="thumb-cell">
+                <div class="thumb">
                   <img src="images/thumbs/canor.jpg" alt="CANOR teaser">
                   <video src="images/thumbs/canor.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
                 </div>
               </td>
-              <td style="padding:20px;width:75%;vertical-align:middle">
+              <td class="text-cell">
                 <span class="papertitle">Category-Agnostic Neural Object Rigging</span>
 
                 <br>
@@ -380,13 +382,13 @@
           <!--4k4d-->
           <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
             <tr class="pub">
-              <td style="padding:20px;width:25%;vertical-align:middle">
-                <div class="thumb rounded">
+              <td class="thumb-cell">
+                <div class="thumb">
                   <img src="images/thumbs/4k4d.jpg" alt="4K4D teaser">
                   <video src="images/thumbs/4k4d.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
                 </div>
               </td>
-              <td style="padding:20px;width:75%;vertical-align:middle">
+              <td class="text-cell">
                 <!-- <b> -->
                   <span class="papertitle">4K4D: Real-Time 4D View Synthesis at 4K Resolution</span>
                 <!-- </b> -->
@@ -416,13 +418,13 @@
           <!--easyvolcap-->
           <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
             <tr class="pub">
-              <td style="padding:20px;width:25%;vertical-align:middle">
-                <div class="thumb rounded">
+              <td class="thumb-cell">
+                <div class="thumb">
                   <img src="images/thumbs/easyvolcap.jpg" alt="EasyVolcap teaser">
                   <video src="images/thumbs/easyvolcap.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
                 </div>
               </td>
-              <td style="padding:20px;width:75%;vertical-align:middle">
+              <td class="text-cell">
                 <!-- <a href="https://github.com/zju3dv/EasyVolcap"> -->
                 <span class="papertitle">EasyVolcap: Accelerating Neural Volumetric Video Research</span>
                 <!-- </a> -->
